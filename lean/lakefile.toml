@@ -1,0 +1,30 @@
+name = "MaureyDistortionChecks"
+version = "1.0.0"
+defaultTargets = ["MaureyChecks"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "MaureyChecks"
+roots = [
+  "MaureyChecks",
+  "MaureyCovariance",
+  "MaureyDistortion",
+  "MaureyFrames",
+  "MaureyGroups",
+  "MaureyLogOptimizer",
+  "MaureyMoments",
+  "MaureyOptimizerSlots",
+  "MaureySection5",
+  "MaureyShifts",
+  "MaureySignDistortion",
+  "MaureySignSpatial",
+  "MaureySignTests",
+  "MaureySlotPairing",
+  "MaureyTrials",
+  "MaureyVariableSignSystem",
+  "MaureyVariance"
+]

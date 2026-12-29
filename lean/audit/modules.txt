@@ -1,0 +1,17 @@
+MaureyDistortion
+MaureyLogOptimizer
+MaureyMoments
+MaureySlotPairing
+MaureyFrames
+MaureyTrials
+MaureyOptimizerSlots
+MaureyShifts
+MaureyCovariance
+MaureyGroups
+MaureySignTests
+MaureyVariance
+MaureySignDistortion
+MaureyVariableSignSystem
+MaureySection5
+MaureySignSpatial
+MaureyChecks

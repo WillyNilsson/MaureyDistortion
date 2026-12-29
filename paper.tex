@@ -1,0 +1,2057 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1in,left=1.02in,right=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern,microtype,xcolor,titlesec}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{152F46}
+\definecolor{ink}{HTML}{142637}
+\definecolor{teal}{HTML}{006458}
+\definecolor{quiet}{HTML}{415F72}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={Willy Nilsson},pdfdisplaydoctitle}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.25pt}
+\setlength{\emergencystretch}{1.45em}
+\setlength{\jot}{3pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.68em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{research}{7pt plus 2pt minus 2pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.46em}{}
+\theoremstyle{research}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{defn}[thm]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newcommand{\drafttitle}[3]{\color{ink}
+\begin{center}
+{\small\sffamily\bfseries\color{teal}#1\qquad ARBITRARY DISTORTION\par}
+\vspace{11pt}
+{\fontsize{21}{24}\selectfont\bfseries\color{navy}#2\par}
+\vspace{11pt}
+{\large\bfseries Willy Nilsson\par}
+\vspace{3pt}
+{\small\color{quiet}Independent researcher \quad $\cdot$ \quad December 2026\par}
+\end{center}
+\begin{abstract}
+#3
+\end{abstract}
+\noindent{\small\textbf{Keywords.} Distortion, Banach lattices, power-type curvature, subquotients, interpolation.}}
+\hypersetup{pdftitle={Arbitrary distortion in subquotients of superreflexive Banach lattices}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ph}{\varphi}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\Ev}{\mathbb E}
+\newcommand{\D}{\mathcal D}
+\title{Arbitrary distortion in subquotients of superreflexive Banach lattices}
+\author{Willy Nilsson}
+\date{December 2026}
+\begin{document}
+\drafttitle{BANACH SPACE GEOMETRY}
+{Arbitrary distortion in subquotients of\\superreflexive Banach lattices}
+{Maurey asked whether every infinite-dimensional uniformly convex
+Banach lattice is arbitrarily distortable. We prove that every infinite-dimensional
+subquotient of a superreflexive Banach lattice is sequentially
+arbitrarily distortable. A single sequence of equivalent norms
+works in all its infinite-dimensional subspaces. The result holds more generally for spaces of
+power-type curvature. In complex spaces the norms can be complex homogeneous with witnesses even in every infinite-dimensional real subspace. The principal difficulty is to compare
+witnesses chosen independently in different subspaces. We optimize
+their lifts jointly within each array, then use conditional
+averaging and separation of Hilbert coordinate masses to control
+the pairings between arrays.}
+
+\section{The distortion question}
+
+Can one change the norm of a Banach space so that the change is
+large on \emph{every} infinite-dimensional subspace? The order of
+the choices matters. A single equivalent norm must work even on
+subspaces selected after the norm is known.
+
+More precisely, a real Banach space $Y$ is \emph{arbitrarily
+distortable} if for every $\lambda>1$ there is an equivalent norm
+$L$ such that every infinite-dimensional linear subspace $M\subset Y$
+contains $x,y$ with
+\[
+ \|x\|=\|y\|=1,\qquad L(x)>\lambda L(y).
+\]
+We write $B_Y$ and $S_Y$ for the original closed unit ball and
+unit sphere. We do not require $M$ to be closed.
+
+Maurey asked whether this holds for every infinite-dimensional
+uniformly convex Banach lattice \cite[p.~9]{MauDist}. His result
+for spaces with an unconditional basis and nontrivial type yields
+an arbitrarily distortable \emph{subspace}. His Remark~2 gives
+sequential arbitrary distortion under an additional asymptotic
+$\ell_p$ assumption. Our main result concerns the entire space,
+including subquotients, where the subspaces under consideration
+need have no lattice structure.
+
+\begin{thm}\label{headline}
+Every infinite-dimensional quotient of a closed subspace of a
+superreflexive real Banach lattice is sequentially arbitrarily distortable.
+More generally, this holds for every infinite-dimensional real
+Banach space $Y$ of power-type curvature.
+\end{thm}
+
+Power-type curvature means $\Delta_Y(t)=O(t^\rho)$ for some
+$\rho>0$, with the matrix modulus defined in
+Section~\ref{arc:power}. The sequential conclusion of Odell and
+Schlumprecht \cite{OS} asks for equivalent norms $L_i\le\|\cdot\|$
+and numbers $\varepsilon_i\downarrow0$ such that for every $i$ and
+every infinite-dimensional $M$ there is an $x_i\in M$ with
+\[
+ L_i(x_i)=1,\qquad
+ L_j(x_i)\le\varepsilon_{\min(i,j)}\quad(j\ne i).
+\]
+We use the common normalization $N(x_i)=1$ for a common
+equivalent norm $N=\sup_i L_i$. Indeed, if
+$a\|\cdot\|\le N\le b\|\cdot\|$, then on normalizing $x_i$ and
+$x_{i+1}$ in the original norm, $L_i$ takes values at least $a$
+and at most $b\varepsilon_i$, respectively. Taking $i$ large
+proves arbitrary distortion. The same comparison shows invariance
+under isomorphism. The complex version, including the assertion for
+real subspaces, is Corollary~\ref{complex:case}.
+
+\paragraph{Context.}
+The starting point is the distortion construction of Odell and Schlumprecht \cite{OS} for $\ell_p$, $1<p<\infty$, and Maurey's transfer of almost orthogonal sets. Maurey's symmetric distortion theorem \cite{Sym} also applies to Hilbert space of arbitrary dimension by restriction to countable supports. Tomczak--Jaegermann treated Schatten classes \cite{Schatten} and proved existence of an arbitrarily distortable subspace in every space of nontrivial type \cite{TJDist}. Su\'arez \cite{Suarez} obtains inevitable biorthogonal systems for certain twisted sums. Theorem~\ref{headline} has the quantifiers of the whole-space problem. No assertion is made for all spaces of nontrivial type or even for all superreflexive spaces.
+
+\subsection{A finite criterion for distortion}\label{criterion}
+
+Here is the part of the proof that turns local choices into a
+single sequence of norms. A label $i$ is a positive integer.
+The finite data for one label may depend on the subspace. The
+comparison between different labels must hold across unrelated
+subspaces.
+
+\begin{lem}\label{finite:criterion}
+Fix $A\ge1$ and put $t_i=2^{-i}$. For every label $i$ and every
+infinite-dimensional $M\subset Y$, suppose we have a finite
+probability law on lists $S$. To each list of positive probability
+attach two linear maps and a seminorm
+\[
+ P_S:\mathbb R^{m_S}\to M,\qquad Q_S:\mathbb R^{m_S}\to Y^*,
+ \qquad D_S:\mathbb R^{m_S}\to[0,\infty).
+\]
+There is no uniform bound on the dimensions required. Suppose
+$\max(\|P_Sv\|,\|Q_Sv\|)\le A D_S(v)$ for all $v$. With uniform
+independent signs $\epsilon$ conditional on $S$, assume
+\[
+ \mathbb E_{\epsilon}[(Q_S\epsilon)(P_S\epsilon)]\ge1/4
+ \quad\text{for each }S,\qquad
+ \mathbb E_{S,\epsilon}D_S(\epsilon)^2<1.
+\]
+For lists $S,T$ of different labels $i,j$ assume that
+\[
+ |(Q_Tw)(P_Sv)|\le t_{\min(i,j)}/8
+ \quad\text{whenever }D_S(v),D_T(w)\le1 .
+\]
+Then $Y$ has the sequential distortion property of
+Theorem~\ref{headline}, with the common normalization above.
+\end{lem}
+\begin{proof}
+Choose a list on which the conditional second moment is below
+one. Some sign vector must satisfy
+$(Q_S\epsilon)(P_S\epsilon)>D_S(\epsilon)^2/4$.
+The norm bounds imply $D_S(\epsilon)>0$. Dividing the signs by
+this number gives $v$ with $D_S(v)=1$ and $(Q_Sv)(P_Sv)>1/4$.
+This division explains why the comparison is required on the whole
+seminorm ball.
+
+For each $i$ let $\mathcal F_i$ consist of all $Q_Sv$ from the
+chosen trials at that label, over \emph{all} subspaces, with
+$D_S(v)\le1$ and $(Q_Sv)(P_Sv)>1/4$. Set
+\[
+ L_i(x)=\max\left\{\frac{t_i}{8A}\|x\|,
+       \sup_{f\in\mathcal F_i}|f(x)|\right\},
+ \qquad N(x)=\sup_i L_i(x).
+\]
+Each $L_i$ is an equivalent norm, and $L_1\le N\le A\|\cdot\|$.
+For the selected $x=P_Sv$ in $M$, $L_i(x)>1/4$ and
+$L_j(x)\le t_{\min(i,j)}/8$ for every $j\ne i$. Thus $N(x)=L_i(x)$.
+Put $\widehat L_i=L_i/A$, $\widehat N=N/A$ and take $Ax/N(x)$ as witness, with the original $N$ in the denominator.
+The required errors are $t_i/2$.
+\end{proof}
+
+\paragraph{How the hypotheses are obtained.}
+The difficulty lies in the comparison between two lists.
+An embedding of the unit sphere into Hilbert space alone would
+not preserve linear subspaces. In a quotient, choosing a good
+lift for each vector separately gives no control over sums.
+We instead optimize a whole array of lifts at once.
+
+\begin{enumerate}
+\item Section~\ref{arc:section} associates Hilbert coordinates to
+a norming pair of arrays. A slot's pairing with its own functional
+is exactly its squared Hilbert mass. Sections~\ref{mask:hierarchy}
+and~\ref{qopt:section} average away the other slots. A random shift
+retains a slot with probability at least one half. The square of
+this probability gives the $1/4$ in Lemma~\ref{finite:criterion}.
+\item Section~\ref{cross:section} replaces a cross-pairing by a
+Hilbert inner product on the outcomes passing two separate tests.
+Each test depends only on its own list. This permits the choices
+in different subspaces to be made independently.
+\item Section~\ref{profile:section} distributes Hilbert mass so that
+different labels have little overlap even after a permutation.
+The key uniformity in Appendices~\ref{app:start} and~\ref{app:tail}
+is that the averaging length is fixed before the probability vectors
+are supplied.
+\item Section~\ref{direct} combines the tests and verifies the
+criterion. The second moment is small on average over lists.
+The comparison is deterministic for every pair of passing outcomes.
+\end{enumerate}
+
+\section{The class of spaces}
+
+\subsection{Power-type curvature and real subquotients}\label{arc:power}
+
+For a Banach space $Y$ over either scalar field, using matrices over that field, put
+\[
+ \Delta_Y(\epsilon)=\sup\big\{
+   \|T\otimes I_Y\|_{\ell_2^n(Y)\to\ell_2^n(Y)}:
+   n\ge1,\ T=(t_{ij}),\ \|T\|_{2\to2}\le\epsilon,\
+                         \|(|t_{ij}|)\|_{2\to2}\le1\big\}.
+\]
+Uniform curvature means that this tends to zero as
+$\epsilon\downarrow0$, and power-type curvature asks for
+$\Delta_Y(\epsilon)=O(\epsilon^\rho)$ for some $\rho>0$.
+See \cite[Section~2, (2.2)]{PisierCurved}.
+For complex spaces Pisier's Corollary~6.7 gives, in the latter
+case, an isomorphism to a subquotient of an arcwise
+$\theta$-Hilbertian space whenever $0<\theta<\min(\rho,1)$.
+His Theorem~7.1 also covers the subquotients of all
+$\theta$-Hilbertian spaces with no arc hypothesis.
+
+For a real $Y$ use the complexification with norm
+\[
+   \|x+\mathrm i y\|^2
+       =2\int_0^{2\pi}\|x\cos t-y\sin t\|_Y^2\,\frac{dt}{2\pi}.
+\]
+This contains $Y$ isometrically, is complete by equivalence to
+the product norm and is complex homogeneous by translation of
+$t$. Each real matrix has the same amplified norm by integration.
+For complex matrices split into real and imaginary parts, each
+with no larger Hilbert or entrywise absolute matrix norm.
+Consequently the complexification has curvature modulus at
+most $2\Delta_Y$. A real space of power-type curvature thus
+embeds isomorphically as a real subspace of a complex
+subquotient as above, hence is itself isomorphic to a real
+subquotient by taking the inverse image of the subspace.
+Conversely the original strip interpolation gives
+$\Delta_{X_\theta}(\epsilon)\le\epsilon^\theta$ in each
+finite factor, using finite $\ell_2$ sums. The bound passes to
+ultraproducts, real restrictions and subquotients by testing
+finite tuples and taking almost minimal lifts. An isomorphism
+changes only the constant. This identifies the class also
+over the reals.
+
+\subsection{The lattice implication}\label{arc:lattice}
+
+We recall why every superreflexive real Banach lattice has
+power-type curvature. The interpolation principle for lattices is
+classical \cite{PisierLattice}. We give a finite-matrix argument to
+keep the uniformity for arbitrary underlying index sets explicit.
+
+First, a finite family $x_i$ in such a lattice can be approximated
+simultaneously by elements of a span of finitely many disjoint
+positive vectors. Indeed, put $u=\sum_i |x_i|$. Use the band
+projections generated by $(x_i-t u)^+$ for a finite mesh of
+$t\in[-1,1]$ including the endpoints. These projections exist and
+commute in a reflexive lattice. To recall the argument, for
+$y,v\ge0$ split $v$ as $\lim_n(v\wedge n y)$ plus a remainder
+disjoint from $y$. The increasing sequence converges in norm,
+since a weak cluster point is its supremum and convex combinations
+approximating that point in norm give norm convergence by monotonicity.
+The remainder is disjoint from $y$ since
+$y\wedge(v-ny)^+\le v/n$. The first term belongs to the disjoint
+complement of every vector disjoint from $y$. Thus the splitting
+is unique in the two complementary bands, defining a linear
+projection $P$ with $0\le P\le I$. Each such projection preserves
+every band, hence they commute. On the first band for
+$y=(x_i-tu)^+$ one has $P x_i\ge tP u$, and the reverse inequality
+holds on its complement. On each common refinement projection $Q$
+we may therefore approximate $Qx_i$ by a scalar multiple of $Qu$
+with lattice error bounded by the mesh times $Qu$. Summing gives
+the assertion.
+
+Fix an equivalent uniformly convex norm on the whole space.
+On any such disjoint span take the quadratic mean of this norm
+over the finite group of sign changes of the disjoint basis.
+The resulting norm is a lattice norm with uniform equivalence
+constants and a uniform modulus of convexity, since this mean is
+the norm of a subspace of an $\ell_2$ sum of copies of the renormed
+space, and the original lattice norm is invariant under these signs.
+Denote the finite sequence lattice so obtained by $L$.
+
+In both $L$ and $L^*$ the sum of two disjoint unit vectors
+has norm at least $\kappa>1$ uniformly. For $L$ use uniform
+convexity on the normalized sum and difference, of equal norms.
+For $L^*$ take disjoint unit vectors of $L$ norming the two
+functionals, by restricting to their supports. Their sum has
+norm at most $2(1-\delta(1))$ by uniform convexity, proving the
+claim by duality. We record the quantitative implication, as the exponent can
+be made sharp in terms of this disjoint-pair constant alone.
+
+\begin{prop}\label{lattice:power}
+Suppose that the disjoint unit pair bounds in $L,L^*$ are
+$2^{1/p},2^{1/q}$ respectively, uniformly on the approximating
+spans, with $2\le q\le p<\infty$ (the roles may be interchanged).
+For $0<t\le1$,
+\[
+ \Delta_Y(t)\ \lesssim\
+ \begin{cases}
+ t^{2/p},& q<p\ \text{or }p=q=2,\\
+ t^{2/p}(1+\log(1/t))^{1-2/p},&p=q>2.
+ \end{cases}
+\]
+Constants may depend on the exponents and the uniform equivalence.
+The power $2/p$ cannot be increased. In particular a common
+bound $\kappa>1$ permits $p=q=\max(2,1/\log_2\kappa)$.
+\end{prop}
+\begin{proof}
+\emph{Merging disjoint pieces.}
+In either lattice, writing $d$ for its exponent, we have
+$\sum_i\|z_i\|^d\le 2\|\sum_i z_i\|^d$ for disjoint pieces.
+Indeed merge the two smallest remaining pieces, of norms $a\le b$.
+The new norm $c$ satisfies $c\ge b$ and $c^d\ge 2a^d$ by
+monotonicity and the pair bound. The decrease of the sum of
+powers is at most $b^d-a^d$. The intervals $[a^d,b^d]$ have
+disjoint interiors in increasing order and lie below the final
+power, proving the claim. When $p=q=2$, normalize the coordinate
+vectors. Their biorthogonal functionals also have norm one.
+Applying the estimate to coordinates on each side and dualizing
+bounds the norm between $1/\sqrt2$ and $\sqrt2$ times the Euclidean
+norm, as required.
+
+\emph{Probabilities attached to vectors.}
+Let $p>2$. In either lattice set
+\[
+ R(x)=\max_{\mathcal P}\left(\sum_{A\in\mathcal P}
+ \|\mathbf1_A x\|^d\right)^{1/d},\qquad
+ \|x\|\le R(x)\le 2^{1/d}\|x\|,
+\]
+where the maximum runs over coordinate partitions.
+For a unit vector $x$ divide a positive $R$-norming functional
+at $|x|$ by $R(x)$ to get $g$. Then $\mu=|x|g$ is a probability.
+Combining partitions of complementary sets gives
+\[
+ (1-\mu(A))^d\le R(\mathbf1_{A^c}x)^d/R(x)^d
+ \le 1-R(\mathbf1_A x)^d/R(x)^d .
+\]
+Thus $\|\mathbf1_A x\|\le (2d\mu(A))^{1/d}$.
+Use this for $x\in L$ and likewise for $y\in L^*$ with
+$\nu=|y|f$, both vectors of norm one.
+
+\emph{Tail estimate.}
+On the joint support put $a=|y|/g$ and $B=|xy|/(gf)$.
+The subset bounds ensure positive denominators.
+For $D\ge1$ slice $\{B>D\}$ into sets $E_k$ where
+$2^k\le a<2^{k+1}$, $k\in\mathbb Z$. Writing $M=\sum_{E_k}|xy|$,
+we have $\mu(E_k)\le 2^{-k}M$ and $\nu(E_k)\le 2^{k+1}M/D$.
+Restricting either or both vectors in the dual pairing yields
+\[
+ M\lesssim\min\left\{2^{-k/(p-1)},(2^k/D)^{1/(q-1)},
+ (2^{k(1/q-1/p)}D^{-1/q})^{1/(1-1/p-1/q)}\right\}.
+\]
+Put $h=\log_2 D$. Above $k=(p-1)h/(p-2)$ the first bound sums
+to $O(D^{-1/(p-2)})$. The third bound has that size at this
+threshold and decreases geometrically to the left when $q<p$.
+When $p=q$ use it down to $-h/(p-2)$, then sum the second
+bound geometrically. Hence
+\[
+ \sum_{B>D}|xy|\lesssim D^{-1/(p-2)}
+ \big(1+\mathbf1_{\{p=q\}}\log D\big).
+\]
+
+\emph{A real Hilbert space cutoff.}
+In $L_2(\mathbb R)$ the unit functions
+$h_s(z)=\mathbf1_{\{z\le s\}}\exp((z-s)/2)$ have inner product
+$\exp(-|s-t|/2)$ at parameters $s,t$.
+Form unit vectors in a Hilbert direct sum with coordinates
+\[
+ U_x(k)=\operatorname{sgn}(x_k)\sqrt{\mu_k}\,h_{\log(|x_k|/g_k)},
+ \qquad
+ V_y(k)=\operatorname{sgn}(y_k)\sqrt{\nu_k}\,h_{\log(Df_k/|y_k|)},
+\]
+using zero entries off the respective supports. Directly,
+\[
+ \sqrt D\,\langle U_x,V_y\rangle
+ =\sum_{k:x_ky_k\ne0}x_ky_k\min(1,D/B_k).
+\]
+Thus the pairing error is bounded by the preceding tail.
+For $T$ of scalar norm at most $t$ and regular norm at most one,
+test against lists $s_jx_j,r_i y_i$ with unit directions and
+nonnegative Euclidean unit vectors $s,r$. The Hilbert terms in
+$\sum_{ij}T_{ij}s_jr_i\langle x_j,y_i\rangle$ contribute at most
+$\sqrt D\,t$ in absolute value. The errors cost at most the uniform
+tail bound since $\sum_{ij}|T_{ij}|s_jr_i\le1$.
+Choose $D=((1+\mathbf1_{\{p=q\}}\log(1/t))/t)^{2(p-2)/p}$,
+then use uniform equivalence and finite approximation.
+Transposition gives the same conclusion with the roles reversed.
+
+For sharpness take $\ell_p$. Its dual exponent is at most two,
+so both pair bounds hold.
+For a Sylvester sign matrix $H$ of order $n=2^m$, $T=H/n$ has
+regular norm one and scalar norm $1/\sqrt n$. Input its columns
+$x_j=(H_{ij})_{i=1}^n$ as vectors of $\ell_p$. The outputs
+are $e_i$, so the amplified norm is at least $n^{-1/p}$.
+This excludes every exponent greater than $2/p$.
+\end{proof}
+
+\paragraph{Application to interpolation spaces.}
+The curvature condition passes to both subspaces and quotients with the same bound, by restriction and by almost minimal lifting of each member of a finite list. Besides the lattice application, this gives examples with no unconditional basic sequence. Indeed, the Ferenczi spaces $F_p$ for $1<p<\infty$ have power-type curvature by the construction in \cite{Ferenczi} and \cite[Section~5.5]{FF}. For clarity, on each initial coordinate span, the matrices defining $\Delta$ act with norm at most one on the arbitrary-norm part of the boundary, and with norm at most $t^{\min(2/p,2-2/p)}$ on the $\ell_p$ part by interpolation with $\ell_2$. Interpolation of the finite $\ell_2$ sums raises this last bound to the harmonic weight of the $\ell_p$ part, which is positive and fixed. Approximation by finitely supported vectors gives the assertion. We use the identification of the initial spans with the finite interpolation spaces from that construction, obtained by inclusion and contractive coordinate truncation on each boundary.
+
+For the assertion about the underlying real space, a real unconditional basic sequence would give, by complexifying its span, a complex unconditional basic sequence in $F_p\oplus\overline{F_p}$. One coordinate projection would be bounded below on an infinite-dimensional subspace of its span, since strictly singular operators form an operator ideal. Every infinite-dimensional subspace of a space with an unconditional basis contains an unconditional basic sequence, by disjoint block approximation with summable errors. This contradicts hereditary indecomposability of $F_p$ and its conjugate. Ordinary arbitrary distortion of hereditarily indecomposable spaces is already known \cite[Theorem~8]{TJNotes}. Here we get the sequential conclusion for all the indicated subquotients.
+
+\section{Array norms and Hilbert coordinates from interpolation}
+\label{arc:section}
+
+\paragraph{The ambient class.}
+Fix $0<\theta<1$. We work over the reals in subspaces and quotients
+of the underlying real space of an arcwise $\theta$-Hilbertian
+space. Here and below a subquotient is a quotient of a closed
+subspace. In Pisier's terminology \cite[Section~6]{PisierCurved},
+the complex ambient space is an ultraproduct of finite-dimensional
+arcwise $\theta$-Euclidean spaces. The latter arise by complex
+interpolation at the origin of the disk, with Hilbert norms on
+a fixed boundary arc of normalized length $\theta$. We use
+the normalization of Fantato and Ferenczi
+\cite[Propositions~5.2 and A.2]{FF}. Each finite-dimensional
+factor can be taken isometrically as $X_\theta$ on the strip
+$0<\Re z<1$, with a measurable boundary family $X_w$ of norms
+on $\mathbb C^d$ such that
+\[
+ c|x|_2\le\|x\|_{X_w}\le C|x|_2,\qquad
+ X_{1+it}=\ell_2^d .
+\]
+The two comparison constants here may depend on the factor.
+All estimates that pass to the ultraproduct will be independent
+of these constants and of the dimension. The Hilbert coordinates
+we use below come from an entire boundary line of \emph{array}
+minimizers.
+
+For the isomorphic conclusion one may also normalize using only
+Pisier \cite[Lemma~5.1 and (5.10)]{PisierCurved}. First make the
+norms Euclidean on the arc. On the rest let $r\ge1$ be a
+two-sided comparison factor with Euclidean norm, with $\log r$
+integrable. Replace the norms by Euclidean ones where $r>K$.
+The new and old families bound one another pointwise up to the
+scalar factor $r^{\mathbf1_{\{r>K\}}}$. By the outer-function
+formula (5.10) and monotonicity in (5.3), the center norms bound
+one another up to
+$\exp\int_{\{r>K\}}\log r\,dm$, for normalized arc measure $m$.
+Choose $K$ in each factor to make this at most two. The uniform
+equivalence passes to ultraproducts and subquotients. A conformal
+map carrying the marked arc to the right boundary takes the center
+to $\theta$ after a vertical translation.
+
+\paragraph{Interpolation facts.}
+We record the details needed for these arrays. On any strip
+$a<\Re z<b$ write $\mu_z$ for harmonic probability measure
+on its boundary seen from $z$, with masses $1-\lambda,\lambda$
+on the two lines, where $\lambda=(\Re z-a)/(b-a)$.
+For a measurable family $B_w$ of finite-dimensional complex norms
+with the preceding two-sided comparison, use
+\[
+ \|u\|_{B_z}=\min_{f(z)=u}
+    \left(\int_{\partial}\|f(w)\|_{B_w}^2\,d\mu_z(w)\right)^{1/2}.
+\]
+Here $f$ belongs to the vector Hardy class $H^2$ in disk
+coordinates taking $z$ to zero, and $f(w)$ denotes its boundary
+trace. This is the usual interpolation norm, see
+\cite[Theorem~2.7 and Lemma~2.10]{FF}. Indeed the bounded
+minimizers there are admissible, and a competitor of finite
+second mean among the $H^1$ functions on the disk belongs to
+$H^2$ by the comparison and its Fourier series.
+The analytic trace space is a closed subspace of the boundary
+$L_2$ with an equivalent ordinary Hilbert norm, so minima exist. For the truncated families above, Pisier's
+boundary-supremum formula (5.2) with constant comparison bounds is the
+infimum over bounded analytic lifts. It gives the same answer
+because the minimizing lifts constructed just below have constant
+boundary norm.
+
+The dual norm has the same formula with $B_w^*$, using
+complex-linear functionals and bilinear evaluation. In disk
+coordinates, given a dual functional $v$ at the center, extend
+$f\mapsto v(f(0))$ by Hahn--Banach from the analytic trace space
+to the whole boundary $L_2$ with its indicated norm. The extension
+is represented by a field $g$ of dual functionals of the same
+second-mean norm as $v$, by finite-dimensional $L_2$ duality.
+Testing $\zeta^k u$ for $k\ge1$ annihilates its negative Fourier
+coefficients. Thus $g$ is analytic of class $H^2$, with $g(0)=v$.
+Conversely the analytic mean-value identity for $g(f)$ gives
+the required bound for any such lift by Cauchy--Schwarz.
+
+For a unit norming pair $u,v$ the two minimizing lifts satisfy
+\[
+    g(w)(f(w))=\|f(w)\|_{B_w}^2=\|g(w)\|_{B_w^*}^2=1
+                                              \quad\text{a.e.}
+\]
+Indeed equality in the integrated Cauchy--Schwarz inequality
+gives the first two equalities. The analytic $H^1$ product with
+real boundary values is constant by Fourier coefficients.
+The lifts are bounded analytic functions by the norm comparison
+and Poisson representation. Evaluating them at any interior
+point gives another unit norming pair by duality and the constant
+product. In particular the interior norms are continuous in the
+point, since an extremal pair fixed at a given point gives the
+upper bound nearby using $f$ and the lower bound using $g$,
+with uniformly bounded norms on the fixed finite-dimensional
+factor. Restriction to any smaller vertical strip, using the
+interpolated norms at interior lines, hence gives the same
+interior norms. The restricted lifts are admissible for both
+the primal and the dual problems.
+
+Finite weighted $\ell_2$ sums commute isometrically with this
+construction by separate minimization. A fixed linear operator
+of norms at most $H,h$ on the two boundary lines acts between
+the corresponding interpolants with norm at most
+$H^{1-\lambda}h^\lambda$. Indeed on the image of a minimizing
+lift multiply by $\exp(\tau(\zeta-z))$ at $\zeta$ for a real
+$\tau$ balancing the two boundary norms, using limits at zero
+bounds.
+
+When the right norms are Hilbertian, minimizers are unique.
+In fact for two unit vectors $u,u'$ with minimizing lifts $f,f'$
+the parallelogram law on the right and convexity on the left yield
+\begin{equation}\label{arc:trace}
+ \int_{\Re w=b}\|f(w)-f'(w)\|_{B_w}^2\,d\mu_z(w)
+       \le 4\big(1-\|(u+u')/2\|_{B_z}^2\big).
+\end{equation}
+For $u=u'$ the difference vanishes identically since a bounded
+analytic function with zero trace on a positive-measure set is
+zero. Moreover, if the conditional root mean square on the
+right of the difference is $r$, balancing the two boundary
+bounds by the same exponential gives
+$\|u-u'\|_{B_z}\le 2^{1-\lambda}r^\lambda$. This proves
+uniform convexity with a modulus depending only on $\lambda$,
+both here and in the dual. Estimate \eqref{arc:trace} also gives
+a dimension-independent modulus of continuity of the right
+trace on the unit sphere. Explicitly, with $d=\|u-u'\|_{B_z}$ the
+two estimates yield
+\[
+  1-\|(u+u')/2\|_{B_z}\ge \tfrac{\lambda}{2}(d/2)^{2/\lambda},
+  \qquad r\le 2\sqrt{d/\lambda}.
+\]
+Indeed $\lambda r^2$ is the left side of \eqref{arc:trace}, and
+$\|(u+u')/2\|\ge 1-d/2$ gives the second estimate.
+
+\paragraph{The array interpolation.}
+Put
+\[
+           \alpha=\theta/2,\qquad
+           \beta=\frac{\theta-\alpha}{1-\alpha}.
+\]
+In each finite factor take the strip $\alpha<\Re z<1$ and
+use its harmonic measure $\mu_\theta$ from now on.
+For complex $Y$ write $\gamma_m(Y)$ for $Y^m$ with the norm
+\[
+     \|(u_j)\|_{\gamma_m(Y)}=
+     \left(\mathbb E\Big\|\sum_{j=1}^m
+              \frac{g_j+\mathrm i g'_j}{\sqrt2}u_j\Big\|_Y^2
+     \right)^{1/2},
+\]
+where the $2m$ real Gaussians are independent and standard.
+Set
+\[
+    E_{m,w}=\begin{cases}
+       \gamma_m(X_w),& \Re w=\alpha,\\
+       \ell_2^m(X_w),& \Re w=1,
+    \end{cases}
+    \qquad E_m=E_{m,\theta}
+\]
+by interpolation, first as complex spaces.
+The boundary families have the required measurability and
+two-sided comparison, by Gaussian isotropy in Euclidean norm.
+Both $E_m$ and $E_m^*$ have moduli of convexity depending only
+on $\theta$. We have $E_1=X_\theta$ by restriction to the
+smaller strip. Every scalar matrix of norm at most one between
+the index Hilbert spaces induces a contraction between arrays,
+also for the dual arrays. Indeed the norms on both edges are
+unitarily invariant in the index, and insertion and deletion
+of zero entries preserve the norms. Use the singular value
+decomposition and convex combinations of diagonal phase changes
+to obtain all contractions, then interpolate and dualize.
+In particular $E_m$ embeds isometrically by zero extension
+into any larger array and each entry is controlled by the norm.
+
+For use below, if a fixed complex-linear operator between arrays indexed also by
+two finite probability spaces acts with norm $\le H$ between
+their $L_2$ spaces with values in $E_{m,w}$ on the left,
+and norm $\le h$ with Hilbert array values on the right, then
+\begin{equation}\label{arc:interpolate}
+    \|A:L_2(E_m)\longrightarrow L_2(E_m)\|
+                    \le H^{1-\beta} h^\beta .
+\end{equation}
+The same holds throughout with the dual spaces, by the
+interpolation facts just established. In particular any
+sum of couplings of total cost $H$ using diagonal masks of
+modulus at most one has the required left bound by Jensen's
+inequality, and the right bound is the scalar $\ell_2$
+operator bound including the index.
+
+\paragraph{Random sums.}
+For either independent standard real Gaussians or independent
+fair signs $v_j$, one has
+\begin{equation}\label{arc:gauss}
+   \left(\mathbb E\Big\|\sum_j v_j u_j\Big\|_{X_z}^2\right)^{1/2}
+      \le C_\theta\|(u_j)\|_{E_{m,z}},
+      \qquad z=\theta\ \text{or}\ \Re z=\alpha ,
+\end{equation}
+and the same bound on replacing \emph{both} spaces by their
+duals. It suffices to prove the boundary versions. For the
+center apply the interpolation norm to each random sum of
+entries of a minimizing lift, then integrate the resulting
+squared bounds. The right edge is immediate. The real Gaussian
+norm $\Gamma_m(Y)$, given by $g_j$ in place of
+$(g_j+\mathrm i g'_j)/\sqrt2$, and the circular one are
+equivalent within a factor $\sqrt 2$ by conditioning and the
+triangle inequality. The sign norm is bounded by the real
+Gaussian norm divided by $\mathbb E|g_1|$, by Jensen's
+inequality on the magnitudes. This proves the primal estimate.
+
+For the left dual bound let $Y=X_{\alpha+it}$. We give the
+argument for the required uniform bound of the Gaussian
+projection on $L_2(\nu;Y)$, where $\nu$ is standard Gaussian
+measure in $\mathbb R^m$. A scalar operator $A$ of Hilbert
+norm $\le h$ which is a linear combination of Markov operators
+preserving $\nu$ with sum of absolute coefficients $H$ acts
+here with norm at most $H^{1-\alpha}h^\alpha$.
+Indeed compress to finite partitions at input and output and
+apply interpolation for the \emph{original} strip with finite
+weighted $\ell_2$ sums. Jensen gives the bound $H$ at zero
+real part and Hilbert tensoring gives $h$ at one. Approximation
+by simple functions gives the assertion.
+
+Consider the Gaussian noises
+$T_s f(g)=\int f(sg+\sqrt{1-s^2}\,y)\,d\nu(y)$, $0\le s\le1$.
+On scalar $L_2$ they act as $s^j$ on mutually orthogonal
+Hermite degrees $j\ge0$. This follows by expanding
+$\exp(u\cdot g-|u|^2/2)$ in $u$, since $T_s$ replaces $u$
+by $su$ and the inner product of two such generating functions
+is $\exp(u\cdot u')$. Their coefficients span the polynomials,
+dense by uniqueness of the Fourier transform applied to a
+function orthogonal to them times $\nu$, using its entire
+Laplace transform.
+Choose an integer $r$ with $r\alpha>1-\alpha$ and real
+$b_1,\ldots,b_r$ such that $\sum b_j=1$ and
+$\sum b_j j^{-l}=0$ for $1\le l<r$. Then
+\[
+ D_s=\sum_{j=1}^r b_j\frac{T_{s/j}-T_0}{s/j}
+\]
+acts identically on degree one and vanishes on degrees
+$0,2,\ldots,r$. Its scalar norm on the remaining degrees is
+$\le C_r s^r$. Thus $D_s-D_{s/2}$ has scalar norm
+$\le 2C_rs^r$ and cost at most $C_r'/s$.
+The resulting vector bound is $O_{r,\alpha}(s^{r\alpha+\alpha-1})$,
+summable over $s=2^{-l}$, and $D_1$ has bounded cost.
+The limit of $D_s$ along these rates is the degree-one
+projection by the scalar formula and finite dimensionality
+of $Y$. Its vector norm is bounded in terms of $\alpha$ only.
+
+Consequently
+$\|(u_j^*)\|_{\Gamma_m(Y^*)}\le C_\alpha
+\|(u_j^*)\|_{\Gamma_m(Y)^*}$. In testing the left side against
+a unit vector of $L_2(\nu;Y)$, project the latter onto degree
+one without changing the pairing, then use the defining dual
+norm on the coefficient arrays. The preceding equivalences give
+\eqref{arc:gauss} on the dual as claimed.
+
+\paragraph{Real scalars and the Hilbert coordinates.}
+Now use the real spaces underlying $X_\theta$ and $E_m$.
+Each real functional $G$ is identified with the real part
+of the unique complex-linear functional
+$\widetilde G(x)=G(x)-\mathrm i G(\mathrm i x)$.
+This preserves norms by taking all phases of $x$.
+If $U$ is a real unit array and $G=J_{E_m}(U)$ its unit norming
+functional, then $\widetilde G(U)=1$ as well. Write
+$\mathcal U,\mathcal V$ for the minimizing analytic lifts of
+$U,\widetilde G$ on the restricted strip.
+For almost every boundary point $w$,
+\[
+ \sum_j
+  \left|\mathcal V_j(w)\big(\mathcal U_j(w)\big)\right|
+                  \le 1
+        =\sum_j \mathcal V_j(w)\big(\mathcal U_j(w)\big),
+\]
+by independent phase changes and the norming identity.
+Each summand on the right is thus real and nonnegative.
+Each is an analytic $H^1$ product with real trace, hence constant by Fourier symmetry, equal to
+$\widetilde G_j(U_j)=G_j(U_j)$. On the right line $\mathcal V$
+is the Hilbert norming functional of $\mathcal U$.
+With inner products linear in the first entry set
+\[
+  \mathcal H=L_2(\{\Re w=1\},\mu_\theta;X_w),\qquad
+  \Psi_j(U)=\beta^{-1/2}\mathcal U_j|_{\Re w=1}.
+\]
+It follows that
+\begin{equation}\label{arc:mass}
+       \|\Psi_j(U)\|_{\mathcal H}^2=G_j(U_j),\qquad
+       \sum_j\|\Psi_j(U)\|_{\mathcal H}^2=1 .
+\end{equation}
+By \eqref{arc:trace}, $U\mapsto(\Psi_j(U))_j$ on the unit
+sphere is uniformly continuous into $\ell_2^m(\mathcal H)$,
+uniformly in $m$ and the factor. Uniqueness of minimizers
+gives equivariance under permutations, individual sign changes
+and zero extension.
+
+For another unit array $U'$ of possibly different length in
+the same factor, and a bounded analytic scalar $h$ on the
+restricted strip with $h(\theta)=1$, let $M_{\beta h}$ be
+multiplication on $\mathcal H$ by $\beta h$ on the right line.
+The mean-value identity applied to
+$h\mathcal V_j(\mathcal U'_l)$ gives
+\begin{equation}\label{arc:mean}
+ \widetilde G_j(U'_l)=
+   \int_{\Re w=\alpha} h(w)\mathcal V_j(w)
+                           \big(\mathcal U'_l(w)\big)\,d\mu_\theta(w)
+      +\overline{\langle\Psi_j(U),
+                     M_{\beta h}\Psi_l(U')\rangle_{\mathcal H}} .
+\end{equation}
+Indeed on the right line $\mathcal V_j(w)(u)
+=\langle u,\mathcal U_j(w)\rangle$. In particular this formula
+also estimates the real functional by taking real parts.
+
+\paragraph{Ultraproducts.}\label{arc:ultra}
+Take the given ultraproduct over a common ultrafilter of the
+finite factors and, for each fixed $m$, of their array spaces,
+as well as of their Hilbert spaces $\mathcal H$.
+We write $X$ for the real space underlying the ambient
+ultraproduct and retain $E_m,\mathcal H$ for the resulting
+real arrays and complex Hilbert space. As sets $E_m=X^m$,
+since the norm is between the maximum and sum of entry norms.
+The dual is the ultraproduct of the duals. Indeed the canonical
+isometric image of the latter is norming by choosing norming
+functionals in each factor. The image is a closed linear subspace, hence weakly closed.
+The uniform modulus of convexity gives reflexivity of $E_m$,
+so the weak and weak-star topologies on its dual agree. This gives surjectivity by Hahn--Banach.
+The uniform moduli of convexity for both spaces persist.
+All finite matrix bounds and the center estimates
+\eqref{arc:interpolate} and \eqref{arc:gauss} pass to these
+spaces. For Gaussian averages, convergence along the ultrafilter
+at every coefficient vector is uniform on compact sets by
+equicontinuity, and the tails are uniformly integrable by a
+fixed multiple of $(\sum |v_j|)^2$ for each fixed $m$.
+
+For a unit array take representatives that are unit arrays
+in the factors, and use their norming functionals as representatives
+of its norming functional by uniqueness. The Hilbert coordinates
+have well-defined classes by \eqref{arc:trace}, with the same
+continuity, symmetries and identity \eqref{arc:mass}.
+Each fixed $M_{\beta h}$ likewise defines a bounded operator
+on the Hilbert ultraproduct. We use \eqref{arc:mean} in the
+factors before taking ultralimits. No assertion concerning
+analytic boundary values of an ultraproduct of functions is
+required. In particular neither finite-dimensional subquotients
+nor simultaneous representatives of the subspaces of $X$ need
+be chosen.
+
+\section{Conditional averaging on lists}\label{mask:hierarchy}
+
+Fix a positive integer $k$. The finite models in this proof use $k$ independent groups. A site or slot is one position in one group. We regard labels at different positions as distinct even if they happen to supply the same vector.
+
+First draw the size
+$N_i$ of each group according to a prescribed finite law. Conditional
+on that size make independent draws $X_{i,l}$ at all its potential
+sites. Their laws can depend on $i,N_i,l$. We may take the union
+of the finite site sets over the possible sizes, with dummy draws
+at absent sites. Take $J$ to be the union of the pairs $j=(i,l)$.
+The lists $S,T$ have the same marginal law for this base data.
+They may have different auxiliary offsets, generated by their
+respective conditional laws given the base data. In particular
+the sites of $T$ can be shifted by a uniform random offset depending
+on size. Inactive sites of the input are set to zero by multiplication
+before averaging, and inactive output sites are set to zero after
+averaging. The draw at a potential site is present as a latent
+variable even if that site is inactive.
+
+Define $R_0$ by retaining in each output component $(i,l)$ the
+conditional expectation of its input given only $N_i,X_{i,l}$, at
+their values on the output list. This does not condition on activation
+of the input site. For $0<t\le1$ generate $T$ from $S$ as follows.
+Independently for each group use a Bernoulli variable $B_i$ of
+mean $t$. If it is zero resample the whole group. If it is one
+copy $N_i$, and independently for every site in the group copy its
+draw with probability $t$, using indicators $B_{i,l}$. Otherwise draw
+afresh conditional on the size. Generate the input offsets afresh from
+their conditional law. The resulting input has the required marginal.
+Define
+\[
+       (R_t W)_{i,l}(S)=t^{-2}
+        \mathbb E[B_iB_{i,l} W_{i,l}(T)\mid S]
+\]
+with the same convention on inactive sites. The cost of a linear combination of masked couplings is the sum of the absolute values of its coefficients, using masks bounded by one in modulus. Thus this is a masked coupling
+of cost $t^{-2}$.
+
+\subsection{Approximation by positive retention rates}
+\label{arc:mask}
+
+We use the masks $R_t$ of Section~\ref{mask:hierarchy}. Write $m$
+for the number of potential sites, including dummy entries so all
+arrays have the same size within each finite model. In this section,
+use the norm $E_m$ at the center, with its dual $E_m^*$, and the
+probability law on the relevant lists for the outer $L_2$ norm.
+We retain the dependence on the approximation parameter because the multipliers will grow.
+
+Choose $B>0$ with $b=B(\theta-\alpha)>4$ and put
+$a=B(1-\theta)$. For $0<t<1$ set
+\[
+             h_t(w)=\exp\big(B\log(1/t)(w-\theta)\big).
+\]
+This bounded analytic function equals one at the center and has
+modulus $t^{-a}$ on the Hilbert boundary and $t^b$ on the other
+boundary. Fix an integer $r>a$. Choose real numbers $c_1,\ldots,c_r$
+with $\sum_j c_j=1$ and $\sum_j c_j j^{-l}=0$ for $1\le l<r$
+by the Vandermonde determinant, and write
+\[
+                    A_t=\sum_{j=1}^r c_j R_{t/j}.
+\]
+It is a signed sum of masked couplings of cost at most $C_r t^{-2}$.
+On scalar list $L_2$ including the site variable,
+\begin{equation}\label{arc:herror}
+             \|A_t-R_0\|\le C_r t^r,\qquad \|R_0\|\le1.
+\end{equation}
+Indeed, take the orthogonal direct sum over the tested site.
+On each summand factor off the input and output inactivity masks and the
+averaging and lifting over offsets, all contractions independent
+of $t$. Conditioning on a copied group size and a copied label
+for the tested site leaves product resampling noise on the other
+labels of that group. Conditional on the size this has eigenvalue
+$t^l$ on products of centered functions on $l$ sites and constants
+on the others. In each other group the eigenvalues are one on
+constants, $t$ on centered functions of the size, and $t^{l+1}$
+on nonempty degree-$l$ products at fixed size. These orthogonal
+decompositions tensor across groups, and the constant coefficient
+of the resulting polynomial in $t$ is exactly the action for $R_0$
+before the external contractions. Therefore the part of degree at
+least $r$ has norm at most $t^r$ and the smaller positive degrees
+cancel in $A_t$. The exterior masks are the same at every rate and need not commute with the degree projections. The same bounds hold for arrays with any Hilbert
+space as coefficient space.
+
+\begin{lem}\label{arc:approx}
+On both $L_2(T;E_m)$ and $L_2(T;E_m^*)$, with the corresponding
+output norms over $S$, the operators $R_0$ are uniformly bounded
+and
+\begin{equation}\label{arc:error}
+       \|A_t-R_0\|\le C t^\nu,\qquad
+                   \nu=\min(r-a,b-2)>0
+\end{equation}
+for dyadic $0<t\le1/2$. These bounds are independent of the lists and
+the dimension of the interpolation family.
+\end{lem}
+
+\begin{proof}
+The difference $A_t-A_{t/2}$ has scalar Hilbert norm at most
+$2C_r t^r$ by \eqref{arc:herror} and cost at most $5C_r t^{-2}$
+on the other boundary. By \eqref{arc:interpolate} on both arrays
+and dual arrays its norm at the center is therefore bounded by
+$C'_r t^{r\beta-2(1-\beta)}$. Since $\beta a=(1-\beta)b$,
+\[
+ r\beta-2(1-\beta)
+       =\beta(r-a)+(1-\beta)(b-2)\ge\nu>0 .
+\]
+The dyadic series is
+summable and the limit in each finite list model is $R_0$, since
+the transition coefficients after conditioning on copying are
+polynomials, including at zero. This proves \eqref{arc:error}
+and uniform boundedness, using the cost bound for $A_{1/2}$.
+\end{proof}
+
+\section{Lists of vectors in a subquotient}\label{qopt:section}
+
+Let $Z\subset D\subset X$ be closed linear subspaces and put $Y=D/Z$
+with its quotient norm. We use $[u]$ for the image of $u\in D$ in
+$Y$. For $g\in X^*$ annihilating $Z$, let $[g]\in Y^*$ act on $[u]$
+by $g(u)$. In both cases the brackets are contractions.
+The ambient space, its closed subspaces and their quotients are uniformly convex in these norms. For quotients this follows by taking almost minimal lifts of a pair of unit vectors and using their separation in the quotient as a lower bound upstairs. From now on we work with this quotient norm, transporting equivalent norms back by the isomorphism of Section~\ref{arc:power} at the end.
+Fix an infinite-dimensional subspace $M\subset Y$.
+
+\paragraph{The lists.}
+Use $k$ independent groups as in Lemma~\ref{arc:approx}.
+For size $n_i=n$, group $i$ has $3n-2$ potential sites indexed by
+$2-n,\ldots,2n-1$. Each draw selects a label $x$ from its finite
+pool and hence a prescribed $w_x\in S_M$. List $S$ occupies sites
+$1,\ldots,n$ and list $T$ occupies sites $1-h,\ldots,n-h$ with
+$h$ uniform in $\{1-n,\ldots,n-1\}$. The offsets are independent
+across groups given the sizes, and independent of the label draws.
+Thus at each central site, given the size and the draw, the probability
+of occupation in $T$ is $\rho_n=n/(2n-1)$ and the rank conditional
+on occupation is uniform in $\{1,\ldots,n\}$. Each active site
+$s$ in group $i$ has weight $p_s=1/(kn_i)$. All inactive entries in
+an array are zero.
+
+\paragraph{The optimizing arrays.}
+On each ordered occupied list maximize $\sum_s p_s\log a_s$ subject to
+\begin{equation}\label{qopt:max}
+     U_s\in D,\quad [U_s]=a_s w_{x_s},\quad a_s>0,\quad
+                       \|U\|_E\le1,\qquad E=E_m.
+\end{equation}
+Here $m$ is the number of potential sites. Since zero extension and permutation are isometries on their ranges, the solution is determined by the ordered occupied slots alone. Only active entries enter the sum. Positive coefficients are feasible
+by scaling down any lifts and all coefficients are at most
+one. Existence follows by weak compactness, allowing the objective to
+equal $-\infty$ at zero coefficients. Strict concavity gives uniqueness
+of the coefficients. Every maximizing array has norm one by scaling,
+so strict convexity gives uniqueness of the lifts as well.
+
+Let $G=J_E(U)$ be the unit norming functional. On an inactive slot
+a sign change fixes $U$, hence by uniqueness also fixes $G$.
+Thus the corresponding entry of $G$ vanishes. At every active site we have
+\begin{equation}\label{qopt:mass}
+   G_s|_Z=0,\qquad
+   G_s(U_s)=p_s,\qquad [G_s](w_{x_s})=p_s/a_s .
+\end{equation}
+Indeed consider the linear space of arrays $V_s\in D$ with
+$[V_s]=b_s w_{x_s}$ for arbitrary real $b_s$. If $\|V\|_E\le1$,
+differentiate the objective along the segment from $U$ towards $V$,
+initially keeping all coefficients positive. This gives
+$\sum_s p_s b_s/a_s\le1$. This linear functional therefore has norm
+one on that space and norms $U$. Extend to $E$ by Hahn--Banach and
+use uniqueness. Testing one site at a time proves \eqref{qopt:mass}.
+In particular $p_s\le a_s\le1$ and the squared Hilbert mass $\|\Psi_s(U)\|^2$ equals $p_s$ by \eqref{arc:mass}.
+
+\paragraph{Dependence on one choice.}
+The arrays $U,G$ are uniformly continuous under change of any one
+vector $w$, uniformly over all lists and weights. Suppose the change
+has norm at most $b>0$. Correct the corresponding lift in any feasible
+array by lifting the change and multiplying by its coefficient, at
+cost at most $2b$. Thus either optimum becomes feasible for the
+other problem after correction and division by $1+2b$. The optimal
+values differ by at most $\log(1+2b)$. On the first problem the
+corrected and rescaled second optimum therefore has objective deficit
+at most $2\log(1+2b)$. Its midpoint with the optimizer has deficit at
+most $\log(1+2b)$, hence norm at least $(1+2b)^{-1}$ by rescaling.
+Uniform convexity in $E$ and undoing the correction and rescaling
+give the assertion for $U$. For $G$ apply uniform convexity in the
+dual to the two norming functionals, evaluating their midpoint on
+the first array. Reversing the sign of one entire $w$ reverses the
+signs of just those entries of $U,G$ by uniqueness.
+
+\paragraph{Signed sums.}
+Set $\Psi_{T,s}=\Psi_s(U_T)$ and write
+\[
+ P=\sum_{s\in S}\epsilon_s(R_0U_T)_s,\qquad
+ Q=\sum_{s\in S}\epsilon_s(R_0G_T)_s,\qquad
+ F=\sum_{s\in S}\epsilon_s(R_0\Psi_T)_s
+\]
+for the sums at $S$ with the same signs. Here $R_0$ uses the finite
+conditional averages also on Hilbert-valued arrays. We have
+$P\in D$, $[P]\in M$, $Q|_Z=0$ and
+$\langle [Q],[P]\rangle=\langle Q,P\rangle$.
+For every $S$, with independent fair signs,
+\begin{equation}\label{qopt:self}
+   \mathbb E_\epsilon\langle Q,P\rangle\ge 1/4,\qquad
+   \mathbb E_\epsilon\|F\|_{\mathcal H}^2\le1 .
+\end{equation}
+For an active site $s$ of $S$ in a group of size $n$, condition
+$T$ as in $R_0$ and additionally on occupation of $s$, and denote
+this expectation by $\mathbb E_s$. Modulo $Z$, the conditional
+average $(R_0U_T)_s$ equals
+$\rho_n(\mathbb E_s a_s)w_{x_s}$. By \eqref{qopt:mass} the functional
+$(R_0G_T)_s$ takes value $\rho_np_s\mathbb E_s(1/a_s)$ on $w_{x_s}$.
+Their pairing is at least $\rho_n^2p_s\ge p_s/4$. Sum over sites
+and average the signs. For the other assertion each occupied
+$\Psi_{T,s}$ has squared norm $p_s$ by \eqref{qopt:mass}, so
+$\|(R_0\Psi_T)_s\|_{\mathcal H}^2\le p_s$.
+
+\section{Comparison of cross-pairings}\label{cross:section}
+
+The estimates will hold for every pair of selected outcomes. Each trial will have tests for its own outcome only. This quantifier is needed since we must choose vectors independently in all subspaces.
+
+First work in a finite factor. For each input list $T$ choose
+an arbitrary unit array $U_T$ and set $G_T=J_{E_m}(U_T)$,
+its unit norming functional. No quotient constraints are needed
+for this comparison. The lifts $\mathcal U_T,\mathcal V_T$
+and features $\Psi_T$ are those of this norming pair as in
+\eqref{arc:mass}. Impose the same convention in the primed model.
+For real $v=(v_s)_{s\in S}$ put
+\[
+ P_v=\sum_{s\in S}v_s(R_0U_T)_s,\qquad
+ Q_v=\sum_{s\in S}v_s(R_0G_T)_s,\qquad
+ F_v=\sum_{s\in S}v_s(R_0\Psi_T)_s .
+\]
+For the dual sum use the real functional induced by the complex
+one. Coefficients in expectations are either independent standard
+real Gaussians or independent fair signs, given the first list $S$.
+A prime indicates an independently specified second model and
+selection. The Hilbert space $\mathcal H$ and the boundary data are
+common to both models.
+
+\begin{lem}\label{arc:pair}
+Given $\eta,\delta>0$ there is a bounded operator $M$ on $\mathcal H$
+independent of all list choices, with the following property.
+For each first list $S$ there is a continuous seminorm
+$\mathcal D_S$ on its coefficient space with
+$(\mathbb E_{S,v}\mathcal D_S(v)^2)^{1/2}\le\eta$. The same seminorm works for both laws, with each bound joint over lists and coefficients. For \emph{every} pair
+of outcomes with $\mathcal D_S(v),\mathcal D_{S'}(v')\le1$,
+\begin{equation}\label{arc:comparison}
+ \big|\widetilde Q_v(P'_{v'})
+       -\overline{\langle F_v,M F'_{v'}\rangle_{\mathcal H}}\big|
+                 \le\delta .
+\end{equation}
+Taking real parts estimates the real pairing. Both conclusions
+hold also with the two outcomes interchanged.
+\end{lem}
+
+\begin{proof}
+For fixed dyadic $0<t\le1/2$ write $P_v^t,Q_v^t,F_v^t$ for the
+same sums using $A_t$ in place of $R_0$. On the left
+boundary use
+\[
+  p_v^t(w)=\sum_s v_s(A_t\mathcal U_T(w))_s,\qquad
+  q_v^t(w)=\sum_s v_s(A_t\mathcal V_T(w))_s .
+\]
+Write $\|\cdot\|_{\partial}$ for their respective boundary
+$L_2(d\mu_\theta)$ norms using the fibre norms $X_w,X_w^*$.
+Use the seminorm
+\begin{align*}
+ W_{t,S}(v)={}&\|P_v\|+\|Q_v\|+\|F_v\|\\
+   &+t^{-\nu}\big(\|P_v-P_v^t\|+\|Q_v-Q_v^t\|\big)
+       +t^{-r}\|F_v-F_v^t\|\\
+   &+t^2\big(\|p_v^t\|_{\partial}+\|q_v^t\|_{\partial}\big).
+\end{align*}
+Its root mean square is bounded by a constant independent of all list
+choices and $t$. For the center norms apply \eqref{arc:gauss}
+after \eqref{arc:error}. For the Hilbert norms use
+\eqref{arc:herror}, the unit square-sum bound for the input features
+and the identity
+$\mathbb E_v\|\sum_s v_s f_s\|_{\mathcal H}^2
+       =\sum_s\|f_s\|_{\mathcal H}^2$.
+For the last two terms use the cost bound for $A_t$ on the boundary
+arrays followed by \eqref{arc:gauss} and integration. In each
+application the second moment suffices. Choose $C$ large enough
+independently of $t$ that $\mathcal D_S=W_{t,S}/C$ has root mean square
+at most $\eta$.
+
+Apply \eqref{arc:mean} with $h_t$ to the finite expansion of the
+pairing $\widetilde{Q_v^t}((P'_{v'})^t)$. Its Hilbert boundary
+term is
+\[
+       \overline{\langle F_v^t,
+                        M_{\beta h_t}(F'_{v'})^t\rangle_{\mathcal H}}.
+\]
+Indeed the dual boundary entry is the Riesz functional of the primal
+one on that boundary, the masks and coefficients are real, and the
+normalizations of the two $\Psi$ factors contribute $\beta$.
+The remaining term has modulus at most
+$t^b\|q_v^t\|_{\partial}\|(p'_{v'})^t\|_{\partial}$.
+For two outcomes passing the tests this is at most $C^2 t^{b-4}$.
+Replacing both center factors by the sums for $R_0$ costs at most
+$3 C^2 t^\nu$. Replacing both Hilbert factors costs at most
+$3 C^2 t^{r-a}$ because $\|M_{\beta h_t}\|\le t^{-a}$.
+The three exponents are positive. Take $t$ small enough to make
+the sum at most $\delta$ and take $M=M_{\beta h_t}$. No parameter
+depends on the order of the two outcomes.
+\end{proof}
+
+\paragraph{Passage to ultraproducts.}
+The same statements apply in the ultraproduct setting of
+Section~\ref{arc:section}, with the induced Hilbert operators $M$.
+Use coordinate representatives of the finitely many arrays and
+their corresponding lifts on each family in the ultraproduct.
+All estimates have constants independent of that family. For fixed
+finite list models and fixed $t$, each seminorm above is bounded
+by a constant times $\sum_s |v_s|$, uniformly over the ultraproduct
+index. Indeed all individual entries have bounded norm in the
+corresponding spaces, $R_0$ takes componentwise conditional averages
+and $A_t$ has bounded cost at this fixed $t$. Consequently the
+ultralimit seminorms are continuous and their convergence along
+the ultrafilter is uniform on compact coefficient sets by finite
+nets. Truncating the coefficient distributions to such sets and
+using the common square-integrable bound shows that the second moment
+bounds pass to the ultralimit. The deterministic estimates also
+pass to the limit, either directly in terms of the individual
+seminorms or by first shrinking the two coefficient vectors by
+a common factor less than one.
+
+\subsection{Countably many operators and simultaneous flatness}
+\label{flath:chapter}
+
+Let $\mathcal H$ be a complex Hilbert space of arbitrary dimension.
+All maps from real spheres are understood as maps of real topological
+spaces. For any prescribed countable sequence of bounded operators
+$M_h$ on $\mathcal H$, we may assume that each acts as a weighted
+permutation in one fixed orthonormal basis, after an isometric
+enlargement preserving all the pairings. A weighted permutation sends
+$e_\gamma$ to $a_\gamma e_{\pi(\gamma)}$ for a permutation $\pi$ of
+the basis index set $\Gamma$ and bounded complex coefficients $a_\gamma$.
+
+\begin{lem}\label{flath:sparse}
+There are a complex-linear isometry $J:\mathcal H\to\widehat{\mathcal H}$
+and weighted permutations $W_h$ in a single basis of the larger
+Hilbert space with
+$\langle u,M_h v\rangle=\langle Ju,W_h Jv\rangle$
+for all $u,v\in\mathcal H$ and all $h$.
+\end{lem}
+\begin{proof}
+Put $A_0=I/2$ and $A_h=2^{-h-1}M_h/(1+\|M_h\|)$ for $h\ge1$.
+Let $A_{\rm def}=(I-\sum_{h\ge0}A_h^*A_h)^{1/2}$, well defined by
+norm convergence and $\sum\|A_h\|^2<1$. Then
+$Jv=((A_hv)_{h\ge0},A_{\rm def}v)$ into the Hilbert sum of these copies
+of $\mathcal H$ is isometric. Use the same orthonormal basis in
+each copy. Swap copies $h$ and $0$, assigning weight
+$2^{h+2}(1+\|M_h\|)$ on the source copy $h$ and zero on all
+other source coordinates. This gives the required $W_h$.
+\end{proof}
+Apply this isometry to all the Hilbert coordinates when the
+sequence of comparisons has been fixed. This preserves their
+norms, continuity and sign identities, and commutes with the
+finite averages and sums. We suppress the enlargement in
+the notation.
+
+\paragraph{Flatness.}
+Let $M$ be an infinite-dimensional real normed space. There exists
+an ultrafilter $\mathcal U$ on $S_M$ along which every continuous odd
+real function tends to zero and every continuous odd $f:S_M\to
+B_{\mathcal H}$ satisfies
+\begin{equation}\label{profile:ultra}
+        \sup_{\gamma\in\Gamma}|\langle f(w),e_\gamma\rangle|
+                                      \longrightarrow0 .
+\end{equation}
+For a finite family of $m$ Hilbert-valued tests, $l$ real tests
+and a tolerance $\delta>0$, apply the continuous odd scalar threshold
+$z\mapsto(1-\delta/(2|z|))_+z$, zero at zero, to each complex coefficient.
+At every point at most $N=\lceil 4m/\delta^2\rceil$ coefficients survive,
+counting all tests together. Restrict to the unit sphere of a real
+subspace of dimension $2N+l+1$. Only finitely many coefficients can
+survive on this compact sphere, by compactness of the images in the
+Hilbert sum. A real linear map from this finite coordinate space to
+$\mathbb R^{2N}$ can be chosen injective on each subspace supported on
+at most $N$ complex coordinates. Injectivity on each is open and dense
+and there are finitely many. Apply Borsuk--Ulam to the compressed
+thresholded coefficients and the $l$ real tests. At a common zero
+all the original coefficients have modulus less than $\delta$.
+This proves the finite intersection property and hence the assertion.
+
+If $(y_n)$ is any basic sequence in $M$, one can impose in addition
+that $\mathcal U$ concentrate on arbitrarily late unit vectors supported
+on sets $I$ of this sequence with $|I|\le\min I$. Indeed the entire
+sphere in the preceding argument may be chosen on such a set beyond
+any given index.
+
+\paragraph{Testing overlaps.}
+Write $\Pi_A$ for orthogonal projection onto the basis indices in $A$.
+Suppose $F,F'$ have norms at most $A_*$, and probabilities $D,D'$ on
+$\Gamma$ satisfy
+\[
+  D(B)\le s\ \Longrightarrow\ \|\Pi_B F\|\le\alpha,\qquad
+  D'(B)\le s\ \Longrightarrow\ \|\Pi_B F'\|\le\alpha .
+\]
+If $D$ and $\pi_*D'$ have overlap at most $s$ for every permutation
+$\pi$, then for a weighted permutation $W$ with underlying permutation
+$\pi$,
+\[
+          |\langle F,WF'\rangle|\le2A_*\alpha\|W\| .
+\]
+Indeed use $B=\{\gamma:D(\gamma)\le(\pi_*D')(\gamma)\}$, so that
+$D(B),D'(\pi^{-1}B^c)\le s$. The histogram estimate of Section~\ref{profile:section} below will guarantee this overlap bound for every permutation because the histogram of $\pi_*D'$ equals that of
+$D'$. For a prescribed comparison error $\xi_h>0$, it thus suffices
+to choose $\alpha_h$ with $2A_*\alpha_h\|W_h\|\le\xi_h$.
+These choices can be made before the probability labels and
+work in either order of the two vectors.
+
+\section{Prescribing spatial profiles}\label{profile:section}
+
+We use the orthonormal basis $(e_\gamma)_{\gamma\in\Gamma}$ of the enlarged Hilbert space of Section~\ref{flath:chapter}. Here the spatial coordinate means the basis index. We may always enlarge an index set to be infinite. For $A\subset\Gamma$ write $\Pi_A$ for the orthogonal projection on these coordinates. For a finitely
+supported probability $D$ on $\Gamma$ put
+\[
+  \operatorname{hist}(D)(n)=
+   \sum_{\gamma:\,2^{-n}<D(\gamma)\le2^{1-n}}D(\gamma),
+               \qquad n=1,2,\ldots .
+\]
+This is a finite probability on $\mathbb N$.
+
+\paragraph{The probability labels.}
+For $0<\delta_i\le1/16$, use the sets $C_j$ of finite probabilities
+on $\mathbb N$ constructed in Appendix~\ref{app:tail} following \cite[Lemma~6]{P}. For $i<j$ any members
+of $C_i,C_j$ have overlap, the sum of coordinatewise minima, at most
+$\delta_i$. A sequence of probabilities is called successive if
+every support starts after the end of the preceding one.
+
+We need the following feature of that construction. For each
+fixed label there are $k$ successive groups. In group $i$ one may
+choose any sufficiently large power of two $n_i$, then present any
+infinite successive sequence of finite probabilities beyond the
+preceding groups. One may thin this sequence and retain as large a
+finite pool as desired. The size threshold can be chosen to work for all
+earlier retained choices at once. In particular one can keep
+\emph{finitely many alternative sizes} at each group, supplying a
+separate sequence and pool for each. Place all their supports before
+the next group. Given $0<\rho<1/4$, one obtains
+\begin{equation}\label{profile:groups}
+   \operatorname{dist}_{\ell_1}
+     \left(\sum_{i=1}^k\sum_{x\in S_i}p_i R_x,C_j\right)<\rho,
+   \qquad p_i=\frac1{k n_i},
+\end{equation}
+for every choice of one size in each group and of $n_i$ retained
+probabilities $R_x$ of that size.
+
+To verify this from the appendix, recall that $C_j$ consists
+of normalized products with $k$ rapidly increasing averages.
+At group $i$ choose the averaging length $m_i$ a power of two
+exceeding $k$ and all earlier lengths, with
+$\sum_{h<i}\|u_h\|_1\le\log_2(1+m_i)$ for all previous choices.
+Only finitely many witnesses $u_h$ have been retained. Take $n_i$
+so large that $n_i/m_i$ qualifies in Lemma~\ref{approx} at length
+$m_i$ and accuracy $\rho/3$. The threshold there is uniform in
+the sequence presented. Thin by infinite Ramsey so that the mean
+of \emph{every} $n_i$-element subset is within $\rho/3$ of a product
+$g_i u_i$ as in that lemma. Indeed an infinite bad subsequence
+would contradict the lemma. For each alternative size retain
+witnesses for all such subsets of the finite pool, with $g_i$
+restricted to the support of $u_i$. The average of the $k$ products
+is the product of $\sum_i g_i$ with $k^{-1}\sum_i u_i$ by disjointness.
+It is within $\rho/3$ of the probability in \eqref{profile:groups},
+so has mass at least $1/2$. Its normalization belongs to $C_j$ and
+costs at most another $\rho/3$, as required.
+
+The Hilbert maps used below will be the coordinates $\Psi_s(U)$ of Section~\ref{arc:section}, after the fixed enlargement. They are uniformly continuous when one label vector varies, by \eqref{arc:trace} and Section~\ref{qopt:section}. Each is odd in its own label vector. Denote the Hilbert unit ball by $\mathcal K$.
+
+\begin{lem}\label{profile:main}
+For every infinite-dimensional subspace $M\subset Y$, every label
+$j$ and every $0<\rho<1/4$, one can choose finite independent size
+laws for the groups, finite ordered uniform pools of vectors
+$w_x\in S_M$ at every potential slot for each such size, and
+disjointly supported finite probabilities $D_x$ on $\Gamma$.
+For every first list $S$ the probability
+$D_S=\sum_{s\in S}p_s D_{S_s}$ satisfies
+\[
+   \operatorname{dist}_{\ell_1}(\operatorname{hist}(D_S),C_j)<\rho .
+\]
+For every choice of signs and all $A\subset\Gamma$ we have
+\begin{equation}\label{profile:bound}
+      \|\Pi_A F\|_{\mathcal H}
+        \le \rho+\sqrt{2D_S(A)}.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+We will determine $D_x$ and its corresponding histogram packet
+$R_x$ \emph{before} thinning its sequence for \eqref{profile:groups}.
+The difficulty is that $\Psi_{T,s}$ depends on every chosen vector and
+on every size, whereas $x$ has not yet been assigned to a slot when
+its probability must be given.
+
+\paragraph{Partial means.}
+Use the ultrafilter $\mathcal U$ on $S_M$ given by
+\eqref{profile:ultra}. Use also a nonprincipal
+ultrafilter on the powers of two. In a full ordered list of $k$ groups
+take the variables in order, first a size, then that many vectors,
+then the next size, and so on. The actual slot numbers and offsets
+do not enter $\Psi$ except through this ordered list. After any history
+and for each previously chosen entry, form its \emph{partial mean}
+by taking iterated weak ultralimits in $\mathcal H$ of the corresponding
+entry of $\Psi$, over all future variables, last limit first. These
+limits exist by weak compactness. This recursion is well-defined
+by induction on the number of groups and, within a group of known
+size, on the number of entries remaining.
+
+Suppose the previous complete groups are $P$, the current size is $n$
+and the first $l-1$ vectors of this group form the ordered list $B$.
+For a current choice $w$ let $f_{P,B}(w)$ denote its partial mean,
+suppressing $n$ in the notation. It lies in $\mathcal K$ by weak
+closedness, with norm at most $\sqrt p$ for $p=1/(kn)$.
+At the same time take the analogous partial means of the entries
+of $G$ in $X^*$ and denote that of the current entry by $g_{P,B}(w)$.
+The maps $f_{P,B}:S_M\to\mathcal K$ and $g_{P,B}:S_M\to B_{X^*}$ are
+odd and norm continuous. Indeed oddness holds for every completion
+and the common continuity moduli survive the iterated weak limits by
+lower semicontinuity of the norm. Each $g_{P,B}$ takes values in the
+annihilator of $Z$.
+
+\paragraph{Replacing future weak limits by finite averages.}
+For a slot with weight $p$ set $b_p=\rho p/20$.
+We arrange that the conditional expectation over the actual future
+of $T$, for every occupied slot and every preceding history including
+the current entry, differs from its partial mean by at most $b_p$
+in Hilbert norm for $\Psi$ and at most $b_p$ in dual norm for $G$.
+Both approximations may be required more accurately as needed.
+ For a group of known size we may fix its
+offset. For later groups the estimate is uniform over any choice
+of an offset \emph{rule} as a function of size, with the size law
+unchanged. Thus it holds for the actual randomized offsets too.
+Give the $a$th variable on any path a budget $b_p 2^{-a}$ for
+each previously chosen slot of weight $p$. Count sizes as variables.
+At each step it suffices to approximate every previous partial
+mean by the average of its one-step successors within the corresponding
+budget. The assertion then follows by telescoping conditional expectations
+and the triangle inequality. We impose these requirements for
+$\Psi$ and $G$ simultaneously, without restricting the later thinning.
+
+At each new size only finitely many histories are possible, since
+we have retained only finite pools and finite size laws in earlier
+groups. The tuple of desired partial means is the weak limit along
+the size ultrafilter of the successor tuples. It belongs to the norm
+closure of the convex hull of those tuples beyond any prescribed
+threshold, by Hahn--Banach separation. Choose a single finitely
+supported probability law there, giving the required accuracy for
+all histories at once, independently of previous draws. We impose
+the threshold from \eqref{profile:groups} here.
+
+For each size in that law we will generate an infinite sequence of
+candidates in order, and eventually retain successive uniform pools
+of a common sufficiently large power-of-two cardinality. The
+requirements on a new candidate are finitely many conditions belonging
+to $\mathcal U$. We describe first the ones needed for the approximation
+of future means. Fix a positive $\eta$ smaller than every applicable
+budget in this group at this size. Such a number exists because the
+previous sizes have finite menus and the present length is fixed.
+Consider any possible earlier history $D$ preceding the next variable,
+using an arbitrary sublist of the candidates already generated, and
+any earlier occupied slot in $D$. Write $d_D(w)$ for the one-step
+successor of its partial mean minus the partial mean itself, suppressing
+the slot and which of $\Psi,G$ is being treated. These functions
+have norm at most two and
+weak $\mathcal U$-limit zero. For every nonempty finite sublist $A$
+of generated candidates following $D$, take a norm-one functional
+norming the mean of $d_D$ on $A$ (any if zero). Require its absolute
+value on $d_D(w)$ for the new candidate to be smaller than $\eta/4$.
+There are only finitely many such requirements at each stage.
+
+Consequently for any $D$ the mean of $d_D$ over \emph{every} sufficiently
+large power-of-two sublist after $D$ has norm at most $\eta$, uniformly
+in $D$. In fact start with the bound $r=2$ and split each doubled list
+into equal halves with means $u,v$ bounded by $r$. While $r>\eta$,
+if $\|u\|\le r/2$, the new bound is $3r/4$. Otherwise
+$\|u-v\|\ge r/2-\eta/4\ge r/4$ by the functional condition, and
+uniform convexity contracts the bound by a fixed factor. Once the
+bound is $\eta$ it remains so. This proves the claimed averaging
+property, even after arbitrary thinning and assignment to ordered
+pools. For fixed offsets, the future occupied sites in a group always
+use pools following the last chosen candidate.
+
+\paragraph{Windows chosen as candidates are generated.}
+At the next candidate $w$ consider the finitely many maps $f_{P,B}$
+for every rank and every preceding history formed from the previous
+groups and earlier candidates. Write $J$ for the finite set of
+spatial coordinates already reserved and $m\ge0$ for the last
+histogram bin reserved so far. We require
+\[
+  \|\Pi_J f_{P,B}(w)\|_{\mathcal H}< b_p/2,\qquad
+  \sup_{\gamma\in\Gamma}\|\Pi_{\{\gamma\}}f_{P,B}(w)\|_{\mathcal H}
+                                      < b_p\,2^{-m/2}
+\]
+for each of the maps. Both conditions hold on a member of
+$\mathcal U$ by \eqref{profile:ultra}, since $J$ is finite.
+Choose $w_x=w$ meeting them and the earlier weak tests, then choose
+a finite $I_x\subset\Gamma\setminus J$ such that
+\begin{equation}\label{profile:window}
+   \|(1-\Pi_{I_x})f_{P,B}(w_x)\|_{\mathcal H}< b_p
+\end{equation}
+for every one of the maps. The same estimates hold on the convex
+hull of these vectors and zero.
+
+For normalization even when a partial mean vanishes, reserve also
+a fixed $L_x^0\in\mathcal H$ of norm $b_p$ on $2^m$ fresh spatial
+coordinates, spreading its squared norm equally over them. This is
+possible since $\Gamma$ is infinite. Choose an integer $m'>m$ large
+enough that deleting all spatial coefficients of squared norm at
+most $2^{1-m'}$ within $I_x$ costs at most $b_p$ in $\mathcal H$,
+and that the squared norms of the coordinates of $L_x^0$ exceed
+this threshold. Continue beyond the enlarged spatial set and bin
+$m'$. Once this infinite sequence has been thinned and its finite
+pools retained as below, only the retained windows constrain the
+starting choices for the next sequence.
+
+\paragraph{A common reference independent of rank and slot.}
+We must prescribe one shape per candidate before thinning, even though
+the conditional mean defining $R_0\Psi_T$ averages over earlier draws
+from pools still to be assigned. Fix a size $n$ and write
+$u_{P,B,x}=f_{P,B}(w_x)$. Put $\xi=b_p/4$.
+Put $\tau=\xi/n$ and take $N$ large enough that $4/N\le\tau^2$.
+For each fixed $P$, rank $l>1$ and position $q\le l-1$, consider
+two lists $B,B'$ before $x$ differing only at $q$, with the
+two alternatives in increasing order. Thin by infinite Ramsey
+on these $l+1$ entries so that
+$\Re\langle u_{P,B,x},u_{P,B',x}\rangle$ is within $\tau^2$
+of a constant in $[-1,1]$ depending only on $P,l,q$.
+There are only finitely many requirements. Real parts allow
+either order of the alternatives.
+
+Hold all other positions fixed and compare the means over two
+disjoint pools of at least $N$ alternatives for position $q$,
+each preserving the order. The squared distance of these means
+is at most $4/N+4\tau^2$. Indeed all off-diagonal products have
+the stated accuracy, and the diagonal correction costs at most
+$2/N$ in each squared norm. Hence the distance is less than $3\tau$.
+
+Reserve the first $n-1$ successive pools of $N$ candidates each.
+For each remaining $x$ let $u_{P,l,x}$ be the product average over
+the first $l-1$ reserve pools, with $u_{P,\varnothing,x}$ for $l=1$.
+Replace the pools by any actual successive pools before $x$ of
+size at least $N$, starting at the last position and working
+backwards. Every intermediate list remains increasing, since
+all reserve candidates precede the actual ones. Conditioning
+on the other draws at each replacement bounds the total change
+by $3(l-1)\tau\le3\xi$.
+
+The law of the complete previous groups $P$ of $T$, including their
+sizes and random offsets in the sampling, is already fixed. Set
+\[
+            u_x=\frac1{2n-1}\sum_{l=1}^n\mathbb E_P u_{P,l,x}.
+\]
+This is a convex combination of the vectors in
+\eqref{profile:window} and zero, so $\|u_x\|\le\sqrt p$.
+Apply the stipulated deletion to $\Pi_{I_x}u_x$ and add $L_x^0$
+to obtain $L_x$. We have
+\[
+ \|u_x-L_x\|\le 3b_p,\qquad
+ b_p^2\le\|L_x\|^2\le p+b_p^2\le 2p .
+\]
+Define
+\[
+ D_x(\gamma)=\frac{\|\Pi_{\{\gamma\}}L_x\|_{\mathcal H}^2}
+                   {\|L_x\|_{\mathcal H}^2} .
+\]
+Every positive $pD_x(\gamma)$ lies in $(2^{-m'},2^{-m}]$ by the
+deletion rule and upper bound on individual coefficients. Indeed
+the nonzero squared norms are greater than $2^{1-m'}$ and at most
+$b_p^2 2^{-m}$.
+Use as $R_x$ the pushforward of $D_x$ under the map
+$\gamma\mapsto 1+\lfloor-\log_2(pD_x(\gamma))\rfloor$ on its support.
+These form an infinite successive sequence. Thin for
+\eqref{profile:groups} and retain $3n-2$ successive uniform pools
+with a common power-of-two cardinality large enough for both the
+future averages and the lower bound $N$. This completes the choices
+for this size. Do this for every size on the finite menu before
+moving to the next group.
+
+\paragraph{Verification.}
+Take any active slot $s$ of $S$ of size $n$ and label $x$. Under
+the conditioning defining $(R_0\Psi_T)_s$ each rank of $T$ at this slot
+has probability $1/(2n-1)$, with the remaining probability assigned
+to nonoccupation. Conditional on rank $l$, the $l-1$ preceding
+draws in this group use successive pools before $x$. Conditional
+also on those draws and the complete past $P$, averaging the future
+changes the predicted Hilbert vector $u_{P,B,x}$ by at most
+$b_p$ in norm. Averaging over the past as just proved therefore gives
+\[
+        \|(R_0\Psi_T)_s-u_x\|_{\mathcal H}\le b_p+3\xi\le2b_p .
+\]
+Consequently
+\begin{equation}\label{profile:slot}
+ \|(R_0\Psi_T)_s-L_x\|_{\mathcal H}\le5b_p.
+\end{equation} The $L_x$ have disjoint spatial supports. Thus for
+any signs
+\[
+  \|\Pi_A F\|_{\mathcal H}
+   \le \sum_{s\in S}5b_{p_s}
+       +\left(\sum_{s\in S}\|L_{S_s}\|^2 D_{S_s}(A)\right)^{1/2}
+   \le \rho+\sqrt{2D_S(A)}.
+\]
+Also $\operatorname{hist}(D_S)=\sum_{s\in S}p_sR_{S_s}$ by
+disjointness, giving the histogram assertion by \eqref{profile:groups}.
+\end{proof}
+
+\paragraph{From histograms to spatial overlap.}
+The particular sets $C_j$ of probability labels are closed
+under translating a whole probability to the right by any nonnegative
+integer. Indeed a translation carries a tree functional in the appendix to another one by shifting its leaves. Conversely one may
+delete leaves in the initial gap and shift the remaining leaves
+back, retaining zero children as needed. This preserves the tree
+norm and hence the successive average conditions. The growth
+condition uses only the $\ell_1$ norms of earlier averages, also
+unchanged. Suppose two finite probabilities
+$D,D'$ on $\Gamma$ have histograms within $\rho,\rho'$ of $C_i,C_j$
+respectively, $i<j$, and the overlap between these labels is at most
+$\delta_i$. For every integer $b\ge1$ we have
+\begin{equation}\label{profile:bincompare}
+   \sum_{\gamma\in\Gamma}\min(D(\gamma),D'(\gamma))
+     \le 2^{1-b}+(2b+1)(\delta_i+\rho+\rho').
+\end{equation}
+Indeed, where the bin numbers differ by more than $b$, the smaller
+entry is at most $2^{-b}$ times the larger, for a total at most
+$2^{1-b}$. For a fixed signed difference $d$ between $-b$ and $b$,
+the sum of minima is bounded by the overlap of the two histograms
+after translating one to the right by $|d|$ so the corresponding bins
+coincide. This overlap is at most $\delta_i+\rho+\rho'$ by translation
+invariance and the $\ell_1$ errors. Summation gives the bound.
+
+Thus if spatial overlap at most $s_i$ between selections of labels
+$i<j$ is required, first choose $b_i$ with $2^{1-b_i}\le s_i/2$ and
+then $\delta_i\le s_i/(6(2b_i+1))$. At label $j$ use
+$\rho\le\min_{i\le j}\delta_i$. For any two selections the set
+$A=\{\gamma:D_S(\gamma)\le D_{S'}(\gamma)\}$ now satisfies
+$D_S(A),D_{S'}(A^c)\le s_i$.
+No comparison of the unknown optimizing coefficients with the nominal
+slot weights is needed in this argument.
+
+\section{Simultaneous tests and the proof of Theorem~\ref{headline}}\label{direct}
+
+We now verify Lemma~\ref{finite:criterion}. In its notation the
+maps are $v\mapsto[P_v]$ and $v\mapsto[Q_v]$. We denote its
+seminorm here by $\mathcal N_S$, reserving $D_S$ for the
+probability on Hilbert coordinates. A list passes at $v$ when
+$\mathcal N_S(v)\le1$.
+
+\subsection{Choosing the tests before the lists}
+Fix desired cross-pairing errors $\xi_h>0$.
+
+For a first list $S$ of label $j$, let $\mathcal N_S$ be
+the maximum of the following seminorms. All root mean squares
+in this section are joint over lists and independent fair signs
+conditional on a list.
+Include in $\mathcal N_S(v)$ the three terms
+$\|P_v\|_X,\|Q_v\|_{X^*},\|F_v\|_{\mathcal H}$ divided by a common
+$A_*$ so large that the sum of their normalized root mean squares is less
+than $1/800$. Such a bound follows from \eqref{arc:gauss} and
+Lemma~\ref{arc:approx} for $P_\epsilon,Q_\epsilon$, and from
+$\mathbb E_\epsilon\|F_\epsilon\|_{\mathcal H}^2\le1$ by the same second moment
+calculation as in \eqref{qopt:self}.
+
+Choose positive $\eta_h$ with $\sum_h\eta_h<1/1600$.
+For each $h\le j$ add the seminorm of Lemma~\ref{arc:pair}
+at $\eta_h,\xi_h/2$, and write $M_h$ for the resulting operator.
+Fix the parameters, the operators and the formulas for the seminorms for the entire countable sequence before choosing any lists. Each formula is evaluated later on its own model. Use Lemma~\ref{flath:sparse} to work with weighted permutations $W_h$ representing these operators and the associated isometric enlargement throughout. Choose $\alpha_h>0$ with $2A_*\|W_h\|\alpha_h\le\xi_h/2$.
+Also add
+\[
+           \alpha_h^{-1}
+           \sup_{A\subset\Gamma,\ D_S(A)\le s_h}
+                             \|\Pi_A F_v\|_{\mathcal H}.
+\]
+This is a continuous seminorm since it is bounded by the unrestricted
+norm up to the factor $\alpha_h^{-1}$. On signs it is at most
+$(\rho+\sqrt{2s_h})/\alpha_h$ by \eqref{profile:bound}.
+First choose $s_h$ so that $\sqrt{2s_h}\le\alpha_h\eta_h/2$.
+For label $j$ require $\rho\le\alpha_h\eta_h/2$ for all $h\le j$.
+Thus this test is at most $\eta_h$ on every sign vector.
+
+The sequence of thresholds is fixed before the group sizes,
+the individual lists and their dimensions. Choose the histogram overlap parameters
+by \eqref{profile:bincompare}, and for trials of label $j$ meet the
+restrictions on $\rho$ through $j$.
+
+\subsection{Comparing two passing outcomes}
+For any two lists of distinct labels $i<j$, the overlap of $D_S$ and every permuted $D_{S'}$ is at most $s_i$ by \eqref{profile:bincompare}, since the histogram is unchanged by permutation. For $\mathcal N_S(v),\mathcal N_{S'}(v')\le1$ the overlap test of Section~\ref{flath:chapter} therefore bounds the Hilbert inner product in Lemma~\ref{arc:pair} in both orders by $2A_*\|W_i\|\alpha_i$. Thus
+\begin{equation}\label{frame:cross}
+    |\langle Q_v,P'_{v'}\rangle|,\
+    |\langle Q'_{v'},P_v\rangle|\le\xi_i.
+\end{equation}
+These inequalities hold even for selections from different subspaces.
+The histograms are those of the fixed probabilities $D_S$ and
+$D_{S'}$. They require no adjustment when $v$ and $v'$ vary.
+
+\subsection{Verification of the finite criterion}
+\begin{proof}[Proof of Theorem~\ref{headline}]
+Take $\xi_i=2^{-i}/8$. The primal and dual components give the
+required domination with $A=A_*\ge1$, since both quotient maps
+are contractions. The primal image lies in $M$ by the slot
+constraints. The self-pairing is unchanged on passing to the
+quotient, so \eqref{qopt:self} supplies the conditional lower
+bound on every list. The comparison for all passing coefficients
+is \eqref{frame:cross}.
+
+For completeness let $C_{S,a}$ range over the components of
+$\mathcal N_S$ at the fixed label $j$. For fair signs,
+\begin{equation}\label{sign:budget}
+ \mathbb E_{S,\epsilon}\mathcal N_S(\epsilon)^2
+ \le \sum_a\mathbb E_{S,\epsilon}C_{S,a}(\epsilon)^2
+ \le \left(\frac1{800}+2\sum_{h\le j}\eta_h\right)^2
+ <\frac1{400^2}.
+\end{equation}
+The first inequality bounds the square of a maximum by the sum of squares.
+The second uses the sum of the root mean square bounds.
+The probability law and dimensions may depend on $j$ and $M$.
+The bound $A_*$ and the cross estimates are common to them all.
+Lemma~\ref{finite:criterion} now applies in the quotient norm,
+and equivalence transfers the conclusion to the original norm.
+If necessary divide all the transferred norms by the same upper
+comparison constant and multiply the witnesses by that constant.
+\end{proof}
+
+\subsection{Complex norms and real subspaces}
+\begin{cor}\label{complex:case}
+In an infinite-dimensional complex space of power-type curvature
+there are equivalent \emph{complex} norms as in Theorem~\ref{headline}
+whose witnesses may be taken in every infinite-dimensional
+\emph{real} linear subspace. This includes complex subquotients of
+superreflexive complex Banach lattices.
+\end{cor}
+\begin{proof}
+Use Pisier's complex-linear subquotient representation in
+Section~\ref{arc:power}, so $Z\subset D$ are complex subspaces.
+Run the proof with real scalars on the underlying real space,
+including trials for every infinite-dimensional real $M$. None
+of the selections uses invariance of $M$ under multiplication by
+$\mathrm i$. In particular the slot constraints and the vectors
+formed from them use only real coefficients.
+
+If $Q_v$ annihilates $Z$, then its complex representative
+$\widetilde Q_v(u)=Q_v(u)-\mathrm iQ_v(\mathrm i u)$ also
+annihilates $Z$. It therefore induces a complex functional on
+$D/Z$ whose real part is the original induced functional.
+The two norms agree by rotation on the ambient quotient.
+The test for the diagonal pairing is still on the real part.
+For the off-diagonal pairings retain the absolute value in
+\eqref{arc:comparison}. The estimate of the Hilbert inner product
+by the weighted permutations holds in modulus, so
+\eqref{frame:cross} holds for both complex representatives as well.
+In the finite criterion replace $|f(x)|$ in the supremum defining
+$L_i$ by $|\widetilde f(x)|$, using exactly the same accepted
+real trials. The norm is now complex homogeneous. The real part
+gives the old lower bound and both cross bounds are unchanged.
+Transfer by a complex-linear isomorphism as before.
+
+Finally, the real part of a superreflexive complex Banach lattice is
+a superreflexive real Banach lattice. The underlying real space of
+the complex lattice is isomorphic to the Euclidean sum of two copies
+of this real part, since the maximum and sum of the component norms
+bound the complex norm below and above. Apply the real lattice
+estimate and split complex matrices into their real and imaginary
+parts as in Section~\ref{arc:power}. This costs at most a factor
+two after the norm comparison. The conclusion passes to complex
+subquotients by the curvature bound. No lattice monotonicity of the
+distorting norms is asserted.
+\end{proof}
+
+\appendix
+\section{A uniform length estimate for probabilities}\label{app:start}
+
+We strengthen the fixed group count argument from \cite[Sections~2--4]{P}, giving the exact growth condition on the number of groups, so that no result of a companion draft is required. The norm is Schlumprecht's \cite{S}, and the entropy method follows Odell and Schlumprecht \cite{OS}. In this appendix $\D_f$ denotes the finitely supported probabilities on the positive integers. Projections are coordinate restrictions.
+
+Write $\ph(l)=\log_2(1+l)$ for real $l\ge0$. Other logarithms are natural. A tree functional is zero, a coordinate functional, or a sum of the form
+\[
+ \ph(l)^{-1}\sum_{j=1}^l T_j,\qquad l\ge2 ,
+\]
+where $T_j$ are tree functionals with successive supports, ignoring zeros. Successive means that every index in one nonempty support precedes every index in the next. On finitely supported vectors put $\n{x}_S=\sup_T T(|x|)$. We write $\B$ for the convex hull of all tree functionals, identifying them with their coefficient vectors. Restrictions to any sets of coordinates are allowed by setting leaves to zero. On a given finite support this hull is compact. In fact deleting empty children and contracting unary nodes only increases nonzero coefficients, leaving a finite list of reduced trees. Every positive vector coordinatewise dominated by one of these belongs to the hull, by independent random deletion of coordinates. The hull on this support is thus the convex hull of finitely many restrictions of reduced trees. For successive $g_1,\ldots,g_l\in\B$, their sum divided by $\ph(l)$ is in $\B$ by convex combinations. In particular for successive sets $I_j$,
+\begin{equation}\label{proj}
+ \sum_{j=1}^l\n{P_{I_j}x}_S\le\ph(l)\n{x}_S .
+\end{equation}
+
+For $h\in\D_f$ and $g\ge0$ write
+\[
+ E(h,g)=\sum_{z\in\supp h}h_z\log g_z,\qquad E(h)=\max_{g\in\B}E(h,g),
+\]
+with $\log0=-\infty$. A maximizer exists by compactness on the support and is strictly positive there. Choose one supported there. The quotient $x=h/g$, set to zero elsewhere, satisfies $\n{x}_S=g(x)=1$, since differentiation towards any tree functional $T$ at the maximum gives $T(x)\le 1$. Products and quotients of vectors below are coordinatewise.
+
+For successive $h_1,\ldots,h_n\in\D_f$ define
+\[
+ \Delta(h_1,\ldots,h_n)=\frac1n\sum_i E(h_i)-E\left(\frac1n\sum_i h_i\right).
+\]
+It lies between $0$ and $\log\ph(n)$ by restriction and by combining individual maximizers.
+
+\begin{prop}\label{uniform}
+Let $m=m(n)\ge2$ be integers. For every infinite successive
+sequence in $\D_f$ one can select $mn$ members in increasing
+order whose successive groups of $n$ have means $H_1,\ldots,H_m$
+satisfying $\Delta(H_1,\ldots,H_m)=o(1)$ uniformly in the
+input sequence if and only if $\log m=o(\log n)$.
+\end{prop}
+
+\subsection{Proof of Proposition \ref{uniform}}
+Fix $m,n$ and an infinite successive sequence as in the statement. First suppose $\log m=o(\log n)$. The error bounds will be independent of the input sequence. By the infinite Ramsey theorem pass to a subsequence on whose $n$-tuples the values of $\Delta$ differ by at most $1/n$. We will find a prototype tuple $\mathbf h$ of length $n$ and a replacement tuple $\mathbf h'$ of length $mn$ in this subsequence such that
+\begin{equation}\label{reduce}
+  \Delta(\mathbf h')\le \Delta(\mathbf h)+o(1).
+\end{equation}
+This suffices since $\Delta$ for the $m$ group means equals $\Delta(\mathbf h')$ minus the average of $\Delta$ on the groups.
+
+\subsection{Profiles for replacements}
+For each member $h_i$ choose an individual maximizer $w_i\in\B$ supported there. Put $u_i=h_i/w_i$. For any ordered tuple $I$ of $k$ members use the notation
+\[
+  H_I=\frac1k\sum_{i\in I}h_i,\qquad
+  W_I=\sum_{i\in I}w_i,\qquad
+  e_I=\frac1k\sum_{i\in I}E(h_i)=E(H_I,W_I).
+\]
+For $r\ge1$ let $\C_r(I)$ consist of convex combinations of sums of $r$ successive members of $\B$ supported on $\supp H_I$, allowing zeros. This set is compact and contained in $\ph(r)\B$. Set
+\[
+  \eta=1/\log n,\qquad \lambda=\eta/\ph(mn).
+\]
+For an integer cap $R$ use the profile on $[0,1]^R$
+\begin{equation}\label{menu}
+ M_I(p)=\max_{b_r\in\C_r(I)}
+     E\left(H_I,\lambda W_I+\sum_{r=1}^R p_rb_r\right)-e_I .
+\end{equation}
+Since $H_I/W_I=k^{-1}\sum_{i\in I}u_i$ has norm at most $1$ in $S$, Jensen's inequality gives
+\[
+ \log\lambda\le M_I(p)\le\log\left(\lambda+\sum_r p_r\ph(r)\right).
+\]
+Also $|M_I(p)-M_I(p')|\le\lambda^{-1}\sum_r\ph(r)|p_r-p'_r|$, by the lower bound $\lambda W_I$ for the argument of the logarithm and the same norm estimate. Hence for any fixed $R$ the infinite sequence can be thinned so for every $1\le k\le n$ all profiles of $k$-tuples differ uniformly by at most $1/n$. Indeed discretize their values on a sufficiently fine finite net and apply infinite Ramsey for the finitely many $k$.
+
+Begin by thinning with $R_0=n$. Choose the prototype members $h_1,\ldots,h_n$ successively. After each $h_i$, reserve the next $mn$ members as spares. Choose $R_i>R_{i-1}$ so large that
+\begin{equation}\label{cap}
+ \ph(R_i)\ge n^{10}\max\supp h_i,
+\end{equation}
+then thin the remaining tail for cap $R_i$ before continuing. Consequently, in any partition of $[n]$ into consecutive nonempty packets, a packet $I=[i+1,k]$ can be replaced by $m$ successive copies of length $|I|$ from the spares following $h_k$, each with profile differing from its prototype by at most $1/n$ at cap $R_i$. These replacements are ordered by packet, then by copy number. The final division into $m$ successive groups of length $n$ need not respect packet boundaries. Each such group is covered by the same estimate for all $n$-tuples.
+
+\subsection{Distribution on paths}
+Put $H=H_{[n]}$ and take $g\in\B$ maximizing $E(H)$ on its support. Let $x=H/g$, so $\n{x}_S=g(x)=1$, and write $g=\sum_T\pi_T T$ as a finite convex combination of tree functionals on this support. Each tree of positive weight satisfies $T(x)=1$. Define a probability law by
+\[
+ \pr(z,T)=x_z\pi_T T_z .
+\]
+Its marginals are $H$ and $\pi$. Each sampled pair determines a unique path down $T$ to coordinate $z$. There are two useful mass bounds.
+
+First, if at most $b$ prototype blocks are marked separately for each $T$, then
+\begin{equation}\label{mark}
+ \pr(z\text{ is in a marked block})\le\sqrt{\ph(n)b/n}.
+\end{equation}
+Indeed, for block $i$ the joint mass in question is bounded by both $1/n$ and
+$\n{P_{\supp h_i}x}_S\pr_T(i\text{ marked})$. Sum the geometric means and use Cauchy--Schwarz and \eqref{proj}. Second, in a fixed tree, any antichain of at most $b$ subtrees with inherited coefficients at most $c$ has conditional mass at most $c\ph(b)$, by \eqref{proj}. The inherited coefficient at a vertex is the product of reciprocal $\ph$ factors from its strict ancestors.
+
+\subsection{Stopping at several arity scales}
+Write $X=\log n$, $y_0=\max(\sqrt X,\log m)$ and take
+$y_j=2^j y_0$ for all $j\ge0$ with $y_j\le X/200$.
+The number $J$ of these scales tends to infinity under the
+growth condition. Use the same prototype and path law at each scale.
+
+Fix $y=y_j$. Stop each branch at the first vertex where the
+inherited coefficient is at most $X^{-5}$, the vertex is a leaf,
+or the arity $l$ satisfies $\log l\ge y$, in that order of priority.
+Call a stop of the last kind high. We claim there are at most
+$e^{24y}$ stops per tree. Indeed at each strict ancestor the
+arity $a$ satisfies
+\[
+  \log a\le \frac{2y}{\log y}\log\ph(a).
+\]
+For $\log a>\sqrt y$ use $\log\ph(a)\ge(\log y)/2$,
+and otherwise use $\log\ph(2)>0$ for sufficiently large $n$.
+The product of $\ph(a)$ over these ancestors is at most $X^6$,
+since before the last ancestor it is below $X^5$ and the final
+factor is at most $\ph(e^y)\le X$. Thus the sum of $\log a$
+is at most $12y\log X/\log y\le24y$. Under the auxiliary rule
+of choosing a child uniformly at every vertex, each stop has
+probability at least $e^{-24y}$. Disjointness proves the claim.
+
+Partition the prototype into $B=\lceil e^{72y}\rceil$ consecutive
+packets with sizes differing by at most one. For large $n$,
+$B\le 2n^{0.36}<n$. At a high stop of arity $l$ the replacement
+will multiply coefficients by $\theta_l=\ph(l)/\ph(m(l+B))$.
+The logarithmic loss satisfies
+\[
+  -\log\theta_l\le
+  \frac{\log m+\log(1+B)}{\log(1+l)}\le\frac{74y}{\log l}
+\]
+by $1+m(l+B)\le m(1+l)(1+B)$. On any one sampled path only
+vertices with $\log l\ge\sqrt X$ and inherited coefficient
+greater than $X^{-5}$ can be high at any scale. There are at most
+ten such vertices, since each divides the coefficient by at
+least $\sqrt X$. For each of them the sum of the scales $y_j$
+at which it is high is at most $2\log l$. The sum of losses on
+a path over all scales is therefore at most $1480$, counting
+zero when there is no high stop. Taking expectations gives a
+single scale with expected loss at most $1480/J$. Fix this scale.
+
+\subsection{Pruning each tree}
+Discard the paths stopped for tiny coefficient. Their conditional
+mass is at most $X^{-5}\ph(\lceil e^{24y}\rceil)=O(X^{-4})$
+by the antichain bound. Discard paths stopped at a leaf as well.
+At a high vertex $A$ of arity $l$ retain only packets $I=[i+1,k]$
+whose whole support lies in the interval spanned by the nonzero
+leaves below $A$ and for which $l\le R_i$. Ignore empty subtrees.
+
+At most two packets straddle the endpoints of each interval
+and at most one has $R_i<l\le R_k$. Together with stopped leaves
+these exceptions mark at most $4e^{24y}$ packets per tree. By
+\eqref{mark} their total probability is at most
+$\sqrt{8\ph(n)e^{24y}/B}$ since each packet has at most $2n/B$
+members. For the packets with $l>R_k$ use the last such endpoint
+$k$ if any. Their coordinates are at most $\max\supp h_k$,
+each coefficient below $A$ is at most $1/\ph(l)$, and $x_z\le1$.
+Their total conditional mass at $A$ is at most $n^{-10}$
+by \eqref{cap}. Consequently the total discarded probability is
+\[
+ \rho\le O(X^{-4})+\sqrt{8\ph(n)e^{24y}/B}+e^{24y}n^{-10}
+      =O(X^{-4}).
+\]
+
+In each tree a retained packet belongs to at most one high vertex. For a retained packet below $A$ count the children of $A$ whose supports meet it, calling this number $r_{T,I}$. Ignore packets with count zero. The restriction of $T$ on it is $c_A/\ph(l)$ times a sum of $r_{T,I}$ successive tree restrictions, where $c_A$ is the inherited coefficient at $A$. Also
+\begin{equation}\label{fit}
+  r_{T,I}\le l\le R_i,\qquad
+  \sum_{I\text{ retained at }A} r_{T,I}\le l+B .
+\end{equation}
+The latter follows by counting intersections of two ordered families of successive sets. In the ordered list of nonempty intersections at least one of the two indices increases at each step.
+
+\subsection{Cost of pruning}
+On the prototype set
+\[
+ a_z=\sum_{T:\ (z,T)\text{ retained}}\pi_T\theta_{l(T,z)} T_z,
+ \qquad G=(1-\eta)a+\lambda W_{[n]},
+\]
+where $l(T,z)$ is the high arity on the path. Then
+\begin{equation}\label{preserve}
+ E(H,G)\ge E(H,g)-o(1).
+\end{equation}
+In fact $G_z/g_z$ dominates the conditional mean given $z$ of the random variable which equals $(1-\eta)\theta_{l(T,z)}$ on retained paths and $\lambda (W_{[n]})_z/g_z$ on discarded paths. Apply Jensen's inequality to the logarithm. The expected logarithmic loss on retained paths is $o(1)$ by the threshold choice. On discarded paths it is bounded above by
+\[
+ \rho\log(1/\lambda)+\rho\log(1+1/\rho)=o(1)
+\]
+with the continuous convention at zero. Here we used conditional Jensen on discarded paths with
+$\Ev_H(g/W_{[n]})=n^{-1}\sum_i g(u_i)\le1$.
+
+\subsection{Replacement in the convex hull}
+For a packet $I=[i+1,k]$ define coefficients for \eqref{menu} at cap $R_i$ by
+\[
+ p_r=(1-\eta)\sum_{T:\ r_{T,I}=r}\frac{\pi_T c_A}{\ph(m(l+B))},\qquad 1\le r\le R_i,
+\]
+summing only over retained packets with positive count, using their respective vertices and arities. These coefficients belong to $[0,1]$. By convexity the restriction of $G$ is of the form in \eqref{menu}, so $E(H_I,G)-e_I\le M_I(p)$.
+
+Make the $m$ ordered replacements of each packet using the spares, obtaining $\mathbf h'$. On each packet copy $I'$ take optimizers $b_r\in\C_r(I')$ from \eqref{menu} for these same coefficients. We claim the optimized functionals on all the copies are the restrictions of a single member of $\B$. To see this, for each tree $T$ keep the skeleton above the stopping vertices, replacing discarded stopping vertices by zero. Ignored high vertices likewise have zero output. Each skeleton ancestor keeps all its child slots, including zero slots, so the coefficients $c_A$ are preserved. At each high vertex $A$ insert a vertex of arity $m(l+B)$. On each of the $m$ copies of every packet retained there with positive count insert the chosen $b_{r_{T,I}}$ as a convex combination of sums of $r_{T,I}$ successive members of $\B$. There is room by \eqref{fit}, padding unused child slots by zero. Supports of all insertions are ordered as required, also between distinct high vertices. Taking products of finite convex representations shows that the resulting functional $T'$ belongs to $\B$. Combine the $T'$ with coefficients $(1-\eta)\pi_T$, then add $\lambda W_{\mathbf h'}$ from all individual maximizers. This gives a member of $\B$ since $W_{\mathbf h'}/\ph(mn)\in\B$. Its restriction to each copy is exactly the optimized functional by the formula for $p_r$.
+
+Now $M_{I'}(p)\ge M_I(p)-1/n$. Averaging these gains over the copies, weighted by $|I'|/(mn)$, gives
+\[
+ -\Delta(\mathbf h')\ge E(H,G)-e_{[n]}-1/n
+  \ge -\Delta(\mathbf h)-o(1)
+\]
+by \eqref{preserve}, proving \eqref{reduce} and sufficiency. The discarded cost tends to zero since $\log(1/\lambda)=O(\log\log n)$.
+
+\paragraph{Necessity of the growth condition.}
+For increasing point masses, the uniform probability on any
+$r$ selected coordinates has entropy $-\log\ph(r)$.
+Indeed the $S$-norm of the sum of the $r$ unit vectors is exactly
+$r/\ph(r)$. One root with $r$ leaves attains this for $r\ge2$.
+For the upper bound induct on tree height. The function
+$f(t)=t/\ph(t)$ for $t>0$, $f(0)=0$, is increasing and concave
+by differentiation. For $l\le r$ children Jensen gives
+$l f(r/l)/\ph(l)\le r/\ph(r)$, since
+$\ph(l)\ph(r/l)\ge\ph(r)$. Indeed $s\mapsto\log\ph(e^s)$
+is concave on $[0,\infty)$ and vanishes at zero, so is subadditive.
+For $l>r$ use the trivial numerator bound $r$.
+Jensen applied to the coefficients of any candidate $g$ now
+gives the entropy upper bound, attained by the equal-coordinate
+functional. Thus every selection of these point masses gives
+\[
+ \Delta(H_1,\ldots,H_m)=\log\frac{\ph(mn)}{\ph(n)}.
+\]
+Convergence to zero forces $\log m=o(\log n)$.
+\hfill$\square$
+
+\section{Separated sets of probability vectors}\label{app:tail}
+Say that $u\ge0$ is an $m$-average of constant $C$ if $\n{u}_S=1$ and it is a sum of $m$ successive vectors of $S$-norm at most $C/m$. For successive sets $I_1,\ldots,I_l$ we then have
+\begin{equation}\label{cross}
+ \sum_{j=1}^l\n{P_{I_j}u}_S\le C(1+l/m)
+\end{equation}
+by counting the at most $m+l-1$ nonempty intersections.
+
+\begin{lem}\label{approx}
+Let $m=m(n)\ge2$. The following uniform approximation holds if
+and only if $\log m=o(\log n)$. For every $\eps>0$ and all
+sufficiently large $n$, every infinite successive sequence in
+$\D_f$ has $mn$ members whose mean $H$ satisfies
+$\n{H-gu}_1<\eps$ for a $g\in\B$ and an $m$-average $u$ of
+constant $1+\eps$, both supported on $\supp H$.
+\end{lem}
+\begin{proof}
+Suppose $\log m=o(\log n)$. Use Proposition~\ref{uniform} with
+group means $H_j$ and overall mean $H$. Take maximizers $g_j$
+for $H_j$ and $g$ for $H$ on their supports, and put $u_j=H_j/g_j$.
+The subprobability $gu_j$ has relative entropy from $H_j$ equal to
+\[
+  \sum_{z\in\supp H_j}(H_j)_z\log\frac{(H_j)_z}{(gu_j)_z}
+   =E(H_j)-E(H_j,g).
+\]
+Use Pinsker's inequality with the missing mass added at a new point,
+then Cauchy--Schwarz, to obtain
+\[
+ \frac1m\sum_j\n{H_j-gu_j}_1
+ \le\sqrt{2\Delta(H_1,\ldots,H_m)}=o(1).
+\]
+Thus $\bar u=m^{-1}\sum_j u_j$ has $\n{H-g\bar u}_1=o(1)$ and
+$1\ge\n{\bar u}_S\ge g(\bar u)=1-o(1)$. Normalization changes
+the product in $\ell_1$ by $o(1)$ and gives the required average.
+
+Conversely, take increasing point masses and put $r=mn$.
+For any $m$-average $u$ of constant $C$ supported on the selected
+$r$ points, let $s_1,\ldots,s_m$ count the nonzero coordinates
+of its successive pieces. Testing each piece by the sum of its
+coordinate functionals divided by $\ph(s_j)$ and using concavity,
+with $\ph(0)=0$ for empty pieces, gives
+\[
+ \n{u}_1\le\frac C m\sum_j\ph(s_j)\le C\ph(n).
+\]
+The computation at the end of Appendix~\ref{app:start} gives
+$\sum_{\supp H}g_z\le r/\ph(r)$. Therefore
+\[
+ 1-\n{H-gu}_1
+ \le \sum_z\min(H_z,g_z u_z)
+ \le \frac1{\sqrt r}\sum_{z\in\supp H}\sqrt{g_z u_z}
+ \le \sqrt{\frac{C\ph(n)}{\ph(mn)}} .
+\]
+Taking $C=1+\eps$ and letting $\eps$ decrease to zero forces
+$\ph(mn)/\ph(n)\to1$, as claimed. In fact for these point masses
+the smallest constant permitting exact equality is
+$\ph(mn)/\ph(n)$. Take $g_z=1/\ph(r)$ and $u_z=\ph(r)/r$
+on the selected coordinates and split $u$ into $m$ equal blocks.
+The same norm calculation gives $\n{u}_S=1$ and the asserted
+constant on the blocks.
+\end{proof}
+
+\subsection{Separation of the labels}
+To obtain nearly maximal separation we use a coarse bound on rapidly increasing averages, inspired by \cite[Lemma 3.3 and Theorem 3.4]{OS}.
+
+\begin{lem}\label{rapid}
+Suppose $u_1,\ldots,u_k$ are successive $m_i$-averages of constant $2$ with $k\le m_1<\cdots<m_k$ and
+\begin{equation}\label{growth}
+ \sum_{j<i}\n{u_j}_1\le\ph(m_i)\qquad(2\le i\le k).
+\end{equation}
+For $U=\sum_{i=1}^k u_i$ and successive sets $I_1,\ldots,I_l$,
+\begin{equation}\label{rapidbounds}
+ \sum_{j=1}^l\n{P_{I_j}U}_S\le 4k+2\ph(l),
+ \qquad
+ \n{U}_S\le 32k/\ph(k).
+\end{equation}
+\end{lem}
+\begin{proof}
+Each $u_i$ with $m_i\ge l$ contributes at most $4$ to the first sum by \eqref{cross}. For the last $i$ with $m_i<l$, if one exists, use \eqref{proj} to bound its contribution by $\ph(l)$, and bound the contribution of all preceding vectors by their total $\ell_1$ norm, at most $\ph(l)$ by \eqref{growth}.
+
+Prove the second inequality by induction on $k$, the case $k=1$ being immediate. A coordinate evaluation is at most $1$. Consider a tree of root arity $l\ge2$. For $l\ge k$ the first bound gives a contribution at most $4k/\ph(l)+2\le6k/\ph(k)$. If $k/32\le l<k$, every $u_i$ contributes at most $4/\ph(l)$ by \eqref{cross}. This suffices since $\ph(k)\le\ph(l)+\ph(32)<5\ph(l)$.
+
+Suppose $2\le l<k/32$. A block meeting at least two child supports is called split. There are at most $l-1$ split blocks, each contributing at most $4/\ph(l)$. Let $a_j$ count the remaining blocks meeting just the $j$th child. If one $a_j=k$, the whole tree value is at most $\n{U}_S/\ph(2)$, so such trees do not affect the supremum. Otherwise the induction hypothesis applies to each of the $l$ groups since the growth conditions pass to subsequences. The function $t/\ph(t)$ on $t\ge1$ extended by the same formula to $t>0$ is increasing and concave, as follows by differentiation, and its concavity persists if its value at $0$ is set to $0$. Thus the tree contributes at most
+\[
+ \frac1{\ph(l)}
+ \left(4l+32\sum_{j:a_j>0}\frac{a_j}{\ph(a_j)}\right)
+ \le\frac{36k}{\ph(l)\ph(k/l)}
+ \le\frac{32k}{\ph(k)}.
+\]
+Here $\ph(k)\le \ph(l)+\ph(k/l)$ and $1/\ph(2)+1/\ph(32)<32/36$. This proves both estimates.
+\end{proof}
+
+\begin{lem}\label{labels}
+For every sequence $0<\delta_i\le1/16$ there are sets $C_i\subset\D_f$ with
+$\sum_z\min(p_z,q_z)\le\delta_i$ whenever $p\in C_i$, $q\in C_j$ and $i<j$. They admit the choices of \eqref{profile:groups}.
+\end{lem}
+\begin{proof}
+For each power of two $k\ge2$ let $\A_k\subset\D_f$ be the set of normalized products
+\[
+  \frac{g u}{g(u)},\qquad u=k^{-1}U,\qquad
+  g=\sum_{i=1}^k g_i,\qquad g(u)\ge1/2,
+\]
+where the $u_i$ satisfy Lemma \ref{rapid} and $g_i\in\B$ is supported on $\supp u_i$.
+
+For each such $k$, the group construction in Section~\ref{profile:section} works with $\A_k$ as the prescribed set by Lemma~\ref{approx} and the definition above. It remains to separate the choices of $k$.
+
+For $k<K$ take $p\in\A_k$ as above and $q\in\A_K$ with corresponding data $v,h$. By \eqref{rapidbounds},
+\[
+  g(v)\le\ph(k)\frac{32}{\ph(K)},\qquad
+  h(u)\le 4+\frac{2\ph(K)}{k}.
+\]
+It follows from Cauchy--Schwarz that
+\[
+  \sum_z\sqrt{p_zq_z}\le
+  2\sqrt{32\ph(k)\left(\frac4{\ph(K)}+\frac2k\right)}.
+\]
+Choose increasing powers of two $k_i$ such that this bound for $k=k_i$, $K=k_j$ is at most $\delta_i$ whenever $i<j$. This is possible by first making the term involving $\ph(k_i)/k_i$ small enough at step $i$, and imposing the finitely many earlier lower bounds on $\ph(k_i)$. Thus $\dist(\A_{k_i},\A_{k_j})\ge2-2\delta_i$ for $i<j$. Take $C_i=\A_{k_i}$.
+\end{proof}
+
+\section*{Proof status and contributions}
+The proof of Theorem~\ref{headline} is a written argument.
+A separate Lean development checks conditional deductions for
+finite signs. These include the slot pairing estimate from
+uniform shifts and the optimizing row identities, the choice
+of a list from a component second moment bound, and the
+construction of equivalent norms from passing witnesses.
+The analytic construction of the lists in every subspace, the
+joint estimates for all components and the uniform comparison
+between labels are inputs to these deductions. The Lean checks
+therefore do not certify Theorem~\ref{headline} from its stated
+hypotheses. The complex corollary is also a written proof.
+The \href{https://github.com/WillyNilsson/MaureyDistortion}{companion repository}
+includes the Lean sources and finite Python checks of signs, kernel
+cancellation and offset counts. In particular
+\nolinkurl{Maurey.IsWeightedLogMaximum.exists_norming_extension}
+takes an optimizer as input and obtains a norming extension. The
+existence of the optimizer and the applicability of the construction
+to each subspace are proved in the text.
+
+\paragraph{Correspondence with the finite-sign formalization.}
+The following explains how the written construction fits the
+hypotheses of \nolinkurl{Maurey.VariableSignSystem.arbitraryDistortion}.
+This identification is part of the written proof.
+Use $Y$ for the formal ambient space. Pass the slot vectors and
+functionals to the quotient as in Section~\ref{qopt:section}.
+Equation~\eqref{qopt:mass} then gives the required evaluation on
+each occupied outcome. A fixed list has only finitely many slots
+and each conditional experiment is finite. One may index these
+experiments by a common finite set for that list, adding outcomes
+of weight zero and defining occupation there by the offset rule.
+The set must be allowed to vary across lists, since a uniform
+shift for size $n$ takes $2n-1$ distinct values.
+
+Two conventions matter for the tests. First, the formal basic
+norms use the quotient, whereas the proof tests the original lifts.
+Replace the first comparison component by its maximum with
+$\|P_v\|_X/A_*$ and $\|Q_v\|_{X^*}/A_*$. The quotient norms
+are smaller, so the joint unit ball is exactly the one used above.
+The two additional squared terms cost at most $1/800^2$ in
+expectation by the basic norm estimates. Together with the bound
+on the sum of component second moments in \eqref{sign:budget},
+this is still strictly below one.
+Second, the spatial supremum reduces to finitely many masks.
+For each subset of the finite support of $D_S$ satisfying the
+mass bound, adjoin the entire complement of that support.
+This preserves the mass and can only increase the projected norm.
+Finally, formal label $j$ corresponds to label $j+1$ here, so
+the written cross bound is stronger by a factor of two.
+
+Willy Nilsson directed the research. OpenAI ChatGPT and Codex
+provided substantial assistance in developing the arguments,
+writing and revising the manuscript, testing the proofs and
+preparing the conditional Lean formalization. This article focuses on
+individual witnesses. An expanded project draft \cite{Frames} discusses
+further questions about whole spheres and Schreier indices. Those
+stronger claims are not needed or certified here. No historical
+priority is asserted.
+
+\begingroup\small\begin{thebibliography}{99}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\raggedright
+\bibitem{MauDist} B.~Maurey,
+\href{https://arxiv.org/abs/math/9306212v1}{A remark about distortion},
+arXiv:math/9306212v1 (1993), pp.~5 and 9.
+\bibitem{Sym} B.~Maurey,
+\href{https://doi.org/10.1007/978-3-0348-9090-8_14}{Symmetric distortion in $\ell_2$},
+in \emph{Geometric Aspects of Functional Analysis} (1995), 143--147.
+\bibitem{Schatten} N.~Tomczak-Jaegermann,
+\href{https://doi.org/10.1007/978-3-0348-9090-8_27}{Distortions on Schatten classes $C_p$},
+in \emph{Geometric Aspects of Functional Analysis} (1995), 327--334.
+\bibitem{TJDist} N.~Tomczak-Jaegermann,
+\href{https://doi.org/10.1007/BF02246997}{Banach spaces of type $p$ have arbitrarily distortable subspaces},
+Geom. Funct. Anal. \textbf{6} (1996), 1074--1082.
+\bibitem{Suarez} J.~Su\'arez,
+\href{https://arxiv.org/abs/2403.18037}{A remark on the distortion of twisted sums},
+arXiv:2403.18037.
+\bibitem{P}
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/33791101d773e84c57ad9447551ae4b2dfb8ac88/banach-geometry/embeddings/papers/simplex.pdf}{Sharp Lipschitz surjections on every copy of a probability simplex}, companion draft, 28 December 2026.
+\bibitem{PisierCurved}
+G.~Pisier,
+\emph{Complex interpolation between Hilbert, Banach and operator spaces},
+Mem. Amer. Math. Soc. \textbf{208} (2010), no.~978, vi+78 pp.
+Numbering as in \href{https://arxiv.org/abs/0802.0476v5}{arXiv:0802.0476v5}.
+\bibitem{PisierLattice}
+G.~Pisier,
+\emph{Some applications of the complex interpolation method to Banach lattices},
+J. Analyse Math. \textbf{35} (1979), 264--281.
+\bibitem{FF}
+G.~Fantato and V.~Ferenczi,
+\emph{Bi-H\"older maps between spheres of Banach spaces via complex
+interpolation of families},
+\href{https://arxiv.org/abs/2612.37423v1}{arXiv:2612.37423v1}, 2026.
+
+\bibitem{OS} E. Odell and Th. Schlumprecht,
+\emph{The distortion problem}, Acta Math. \textbf{173} (1994), 259--281.
+References to numbered results follow \href{https://arxiv.org/abs/math/9204213}{arXiv:math/9204213}.
+\bibitem{S} Th. Schlumprecht,
+\emph{An arbitrarily distortable Banach space}, Israel J. Math. \textbf{76} (1991), 81--95.
+\bibitem{Ferenczi} V.~Ferenczi,
+\href{https://arxiv.org/abs/math/9501215}{A uniformly convex hereditarily indecomposable Banach space}, arXiv:math/9501215.
+\bibitem{TJNotes} N.~Tomczak-Jaegermann,
+\href{https://ems.press/content/book-chapter-files/27200}{From finite- to infinite-dimensional phenomena in geometric functional analysis on local and asymptotic levels}, Doc. Math., Extra Volume ICM 1998, II, 731--742.
+\bibitem{Frames} W.~Nilsson, \href{https://github.com/WillyNilsson/ResearchReplay/blob/1a49df7b61e5cb1547ee68a9116ca8ecd73f6e8c/banach-geometry/embeddings/papers/distortion.pdf}{Arbitrary distortion in Banach lattices and spaces of power-type curvature}, expanded research draft, December 2026.
+\end{thebibliography}\endgroup
+\end{document}
