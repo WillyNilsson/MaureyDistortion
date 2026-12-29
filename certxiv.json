@@ -1,11 +1,11 @@
 {
+  "lean": [
+    "replay"
+  ],
   "checks": [
     {
       "run": "verify.py",
       "timeout_seconds": 180
     }
-  ],
-  "lean": [
-    "lean"
   ]
 }
